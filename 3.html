@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Oil Flow (Thermal Marangoni) — HS Lab Pack</title>
+  <style>
+    :root{--bg:#0b0f17;--card:#111827;--ink:#e5e7eb;--muted:#9ca3af;--accent:#60a5fa;--good:#34d399;--warn:#fbbf24;--grid:#1f2937}
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,"Noto Sans Thai",sans-serif;line-height:1.6}
+    .wrap{max-width:1120px;margin:32px auto;padding:0 20px}
+    h1,h2,h3{line-height:1.25}
+    h1{font-size:clamp(28px,5vw,40px);margin:0 0 8px;font-weight:800}
+    h2{font-size:clamp(20px,4vw,30px);margin:32px 0 8px;font-weight:700;border-left:6px solid var(--accent);padding-left:12px}
+    h3{font-size:clamp(16px,3vw,22px);margin:20px 0 8px;font-weight:700;color:var(--good)}
+    p{margin:10px 0}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0));border:1px solid #1f2937;border-radius:16px;padding:18px 18px 8px;margin:18px 0}
+    .note{color:var(--muted);font-size:0.95rem}
+    .kbd{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:#0f172a;color:#bae6fd;border:1px solid #1e293b;padding:2px 6px;border-radius:6px;font-size:0.88rem}
+    table{width:100%;border-collapse:collapse;margin:10px 0 18px;background:rgba(255,255,255,0.02);border-radius:12px;overflow:hidden;overflow-x:auto;display:block}
+    thead,tbody,tr{display:table;width:100%;table-layout:fixed}
+    th,td{border-bottom:1px solid #1f2937;padding:8px 6px;text-align:right;font-size:clamp(12px,2vw,14px)}
+    th:first-child,td:first-child{text-align:center}
+    th{background:#0f172a;color:#cbd5e1;font-weight:700}
+    tr:last-child td{border-bottom:0}
+    .badge{display:inline-block;background:#0f172a;border:1px solid #1f2937;border-radius:999px;padding:3px 10px;margin-right:8px;color:#93c5fd;font-size:clamp(12px,2vw,14px)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+    .eq{padding:6px 10px;border-left:3px solid var(--warn);background:rgba(255,255,255,0.03);border-radius:8px;overflow-x:auto}
+    .hr{height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.2),transparent);margin:18px 0}
+    .pill{display:inline-block;padding:2px 10px;border-radius:999px;border:1px solid #1f2937;background:#0f172a;color:#a7f3d0;font-size:clamp(12px,2vw,14px)}
+    .foot{font-size:0.9rem;color:#9ca3af;margin-top:30px}
+    a{color:#93c5fd}
+    .back-btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;background:linear-gradient(135deg,var(--accent),var(--good));color:#fff;text-decoration:none;border-radius:12px;font-weight:600;margin-bottom:20px;transition:all 0.3s ease;box-shadow:0 4px 12px rgba(96,165,250,0.3)}
+    .back-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(96,165,250,0.4)}
+    .back-btn::before{content:'←';font-size:20px}
+    @media (max-width:768px){
+      .wrap{padding:0 16px;margin:20px auto}
+      .card{padding:14px 14px 6px;margin:14px 0}
+      .grid{grid-template-columns:1fr;gap:10px}
+      h2{margin:24px 0 6px}
+      table{font-size:11px}
+      th,td{padding:6px 4px}
+      ul{padding-left:20px}
+      li{margin:6px 0}
+    }
+    @media (max-width:480px){
+      h1{font-size:24px}
+      h2{font-size:18px}
+      h3{font-size:16px}
+      .back-btn{padding:10px 20px;font-size:14px}
+    }
+  </style>
+  <!-- MathJax -->
+  <script>
+    window.MathJax = { tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] }, svg: { fontCache: 'global' } };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+  <div class="wrap">
+    <a href="index.html" class="back-btn">กลับหน้าหลัก</a>
+    <h1>Oil Flow on a Hot Plate — การไหลของฟิล์มน้ำมันบนแผ่นโลหะร้อน (Thermal Marangoni)</h1>
+    <p class="note">เวอร์ชันอ่านง่ายสำหรับนักเรียน ม.ปลาย — ทำตามมาตรฐาน 8 หัวข้อ พร้อมวิธีคำนวณความคลาดเคลื่อน</p>
+
+    <div class="card">
+      <h2>1) หัวข้อการทดลอง</h2>
+      <p><b>คำถามใหญ่:</b> เมื่อหยด <b>น้ำมันพืชชั้นบาง</b> ลงบนแผ่นโลหะและให้ความร้อน ทำไมฟิล์มน้ำมันจึงไหล "แผ่ออกด้านนอก" จนเกิดบริเวณแห้ง (dry spot) ใกล้จุดร้อน และปัจจัยใดทำให้การไหลนั้นเปลี่ยนไป?</p>
+      <div class="grid">
+        <div><span class="badge">ตัวแปร A</span>ความต่างอุณหภูมิระหว่างศูนย์กลางกับรอบนอก $\Delta T$</div>
+        <div><span class="badge">ตัวแปร B</span>ความหนาเริ่มต้นของฟิล์ม $h_0$</div>
+        <div><span class="badge">ตัวแปร C</span>ความหนืด $\mu$ (ชนิดน้ำมัน/อุณหภูมิ)</div>
+      </div>
+      <p class="note">เบื้องหลัง: <i>ผลมารังโกนี (Marangoni)</i> — แรงตึงผิวลดลงเมื่ออุณหภูมิเพิ่มขึ้น ($d\gamma/dT<0$). เกิด <b>ความชันของแรงตึงผิว</b> ทำให้ของเหลวไหลจากบริเวณแรงตึงผิวต่ำ (ร้อน) ไปยังแรงตึงผิวสูง (เย็น).</p>
+    </div>
+
+    <div class="card">
+      <h2>2) สมการที่ใช้ (ฉบับ ม.ปลาย)</h2>
+      <h3>แรงตึงผิวกับอุณหภูมิ</h3>
+      <div class="eq">$$ \gamma(T) \approx \gamma_0 - \sigma_T\,(T-T_0),\qquad \sigma_T = -\frac{d\gamma}{dT} > 0 $$</div>
+      <div class="eq">แรงเฉือนที่ผิวจากความชันแรงตึงผิว (Marangoni stress): $$ \tau_s = \frac{d\gamma}{dx} = \frac{d\gamma}{dT}\,\frac{dT}{dx} \approx -\sigma_T\,\frac{dT}{dx} $$</div>
+      <h3>ความเร็วเฉลี่ยในฟิล์มบาง (ไอเดีย)</h3>
+      <p class="eq">จากสมดุลแรงเฉือนในฟิล์มบาง: $$ \bar u \;\approx\; -\frac{h^2}{3\mu}\,\frac{dp}{dx} \; +\; \frac{h}{2\mu}\,\frac{d\gamma}{dx} $$</p>
+      <p class="note">คำแปล: ฟิล์มไหลได้เพราะ (1) ความดัน/ความโค้งผิว (capillary) และ/หรือ (2) ความชันแรงตึงผิว (Marangoni). ในที่นี้เราโฟกัสข้อ (2).</p>
+      <h3>สมการสเกลลิ่งง่าย ๆ สำหรับความเร็วหน้าฟิล์ม</h3>
+      <div class="eq">$$ U_\text{front} \propto \frac{h\,\sigma_T}{\mu}\,\frac{\Delta T}{L} $$</div>
+      <p class="note">แนวโน้ม: เพิ่ม $\Delta T$ หรือ $h$ → เร็วขึ้น; เพิ่มความหนืด $\mu$ → ช้าลง.</p>
+      <h3>การเผยแพร่ความไม่แน่นอน</h3>
+      <div class="eq">คูณ/หาร: $$ \frac{\delta y}{y} = \sqrt{\sum_i\big(\tfrac{\delta a_i}{a_i}\big)^2} $$</div>
+      <div class="eq">ความเร็วหน้าฟิล์ม $U=\tfrac{\Delta r}{\Delta t}$: $$ \frac{\delta U}{U} = \sqrt{\big(\tfrac{\delta r}{\Delta r}\big)^2 + \big(\tfrac{\delta t}{\Delta t}\big)^2 } $$</div>
+    </div>
+
+    <div class="card">
+      <h2>3) การออกแบบการทดลอง (3 แบบ)</h2>
+      <h3>ทดลองที่ 1 — อิทธิพลของ $\Delta T$ (ศูนย์กลางร้อนกว่าขอบ)</h3>
+      <ul>
+        <li><b>ต้น:</b> $\Delta T$ (°C) — ปรับจากระดับเตา/ฮีตเตอร์</li>
+        <li><b>ตาม:</b> ความเร็วหน้าฟิล์ม $U_\text{front}$ (mm/s) หรือรัศมีบริเวณแห้ง $r_\text{dry}$ หลัง 10 s</li>
+        <li><b>ควบคุม:</b> น้ำมันชนิดเดียวกัน, $h_0$ เท่าเดิม, พื้นผิวเดียวกัน</li>
+      </ul>
+      <p><span class="kbd">ขั้นตอน</span> หยอดน้ำมันบาง ๆ ให้ได้ $h_0$ ใกล้เคียงกัน; เปิดความร้อนทีละระดับ; บันทึกรัศมีหน้าฟิล์ม $r(t)$ จากวิดีโอ → หาค่า $U_\text{front}$</p>
+      <div class="hr"></div>
+      <h3>ทดลองที่ 2 — อิทธิพลของความหนืด $\mu$</h3>
+      <ul>
+        <li><b>ต้น:</b> $\mu$ (mPa·s) — เปลี่ยนชนิดน้ำมัน (เช่น ปาล์ม, ถั่วเหลือง, มะกอก) หรือปรับอุณหภูมิให้น้ำมันหนืดต่างกัน</li>
+        <li><b>ตาม:</b> $U_\text{front}$ หรือ $r_\text{dry}$</li>
+        <li><b>ควบคุม:</b> $\Delta T$ เท่าเดิม, $h_0$ เท่าเดิม, พื้นผิวเดียวกัน</li>
+      </ul>
+      <p><span class="kbd">ขั้นตอน</span> ตั้ง $\Delta T$ คงที่; ทดลองกับน้ำมัน 3 ชนิด; บันทึก $r(t)$ → หาค่า $U_\text{front}$</p>
+      <div class="hr"></div>
+      <h3>ทดลองที่ 3 — อิทธิพลของความหนาฟิล์มเริ่มต้น $h_0$</h3>
+      <ul>
+        <li><b>ต้น:</b> $h_0$ (µm) — ปรับด้วยปริมาตรหยด/พื้นที่แผ่</li>
+        <li><b>ตาม:</b> $U_\text{front}$ หรือเวลาถึง dry spot $t_\text{dry}$</li>
+        <li><b>ควบคุม:</b> $\Delta T$ เท่าเดิม, น้ำมันชนิดเดียวกัน</li>
+      </ul>
+      <p><span class="kbd">ขั้นตอน</span> ทำ $h_0=50,100,150$ µm; ตั้ง $\Delta T$ คงที่; บันทึก $r(t)$ และเวลาที่บริเวณศูนย์กลางเริ่มแห้ง</p>
+    </div>
+
+    <div class="card">
+      <h2>4) อุปกรณ์ (จำนวน/หน่วย)</h2>
+      <ul>
+        <li>แผ่นโลหะ/กระทะเหล็กเรียบ (Ø 20–24 cm) — <b>1 ชิ้น</b></li>
+        <li>เตาไฟฟ้า/ฮีตแพดปรับระดับได้ — <b>1 เครื่อง</b></li>
+        <li>น้ำมันพืช (เช่น ถั่วเหลือง/ปาล์ม/มะกอก) — <b>~50 mL</b></li>
+        <li>ไมโครปิเปตหรือไซริงจ์ 1–5 mL — <b>1 อัน</b></li>
+        <li>เทอร์โมมิเตอร์อินฟราเรด/โพรบ — <b>1 เครื่อง</b> (ความละเอียด ±1 °C)</li>
+        <li>กล้องวิดีโอ 60–120 fps (สมาร์ตโฟนได้) — <b>1 เครื่อง</b></li>
+        <li>ไม้บรรทัด/เทปสเกลติดขอบกระทะ — <b>1 ชุด</b></li>
+        <li>เครื่องชั่งดิจิทัล (ถ้ามี สำหรับคำนวณ $h_0$ จากมวล/พื้นที่) — <b>1 เครื่อง</b></li>
+        <li>กระดาษทิชชู่/ถุงมือกันความร้อน — <b>ตามเหมาะสม</b></li>
+      </ul>
+      <p class="note">ความปลอดภัย: ใช้ถุงมือกันความร้อน, ระวังน้ำมันร้อน, ทำในพื้นที่อากาศถ่ายเท.</p>
+    </div>
+
+    <div class="card">
+      <h2>5) ตารางข้อมูล + วิธีหาความคลาดเคลื่อน</h2>
+      <h3>หลักการวัดร่วม</h3>
+      <ul>
+        <li><span class="pill">อุณหภูมิ</span> $T$: IR thermometer → $\delta T=\pm1$ °C</li>
+        <li><span class="pill">รัศมี</span> $r$: อ่านจากวิดีโอเทียบสเกล → $\delta r=\pm1$ mm</li>
+        <li><span class="pill">เวลา</span> $t$: จากเฟรมวิดีโอ → $\delta t=\pm0.1$ s</li>
+        <li><span class="pill">ความเร็วหน้า</span> $U=\Delta r/\Delta t$: $$\frac{\delta U}{U}=\sqrt{\big(\tfrac{\delta r}{\Delta r}\big)^2+\big(\tfrac{\delta t}{\Delta t}\big)^2}$$</li>
+      </ul>
+
+      <h3>ทดลองที่ 1: $\Delta T \to U_\text{front}$ (ตรึง $h_0=100$ µm, น้ำมันชนิดเดียว)</h3>
+      <p class="note">คำนวณตัวอย่าง (แถวแรก): $\Delta r=20$ mm, $\Delta t=5.0$ s → $U=4.00$ mm/s; $$\tfrac{\delta U}{U}=\sqrt{(1/20)^2+(0.1/5)^2}\approx0.071\Rightarrow\delta U\approx0.28\ \text{mm/s}$$</p>
+      <table>
+        <thead>
+          <tr>
+            <th>ครั้ง</th><th>ΔT (°C)</th><th>±δT</th><th>Δr (mm)</th><th>±δr</th><th>Δt (s)</th><th>±δt</th><th>U (mm/s)</th><th>±δU (mm/s)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>20</td><td>±1</td><td>20</td><td>±1</td><td>5.0</td><td>±0.1</td><td>4.00</td><td>±0.28</td></tr>
+          <tr><td>2</td><td>30</td><td>±1</td><td>28</td><td>±1</td><td>5.0</td><td>±0.1</td><td>5.60</td><td>±0.30</td></tr>
+          <tr><td>3</td><td>40</td><td>±1</td><td>34</td><td>±1</td><td>5.0</td><td>±0.1</td><td>6.80</td><td>±0.31</td></tr>
+          <tr><td>4</td><td>50</td><td>±1</td><td>40</td><td>±1</td><td>5.0</td><td>±0.1</td><td>8.00</td><td>±0.32</td></tr>
+        </tbody>
+      </table>
+
+      <div class="hr"></div>
+
+      <h3>ทดลองที่ 2: $\mu \to U_\text{front}$ (ตรึง $\Delta T=40$ °C, $h_0=100$ µm)</h3>
+      <p class="note">สมมติ $\mu$ โดยประมาณที่อุณหภูมิใช้งาน (หน่วย mPa·s)</p>
+      <table>
+        <thead>
+          <tr>
+            <th>ครั้ง</th><th>ชนิดน้ำมัน</th><th>μ (mPa·s)</th><th>Δr (mm)</th><th>±δr</th><th>Δt (s)</th><th>±δt</th><th>U (mm/s)</th><th>±δU (mm/s)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>ถั่วเหลือง</td><td>45</td><td>30</td><td>±1</td><td>5.0</td><td>±0.1</td><td>6.00</td><td>±0.30</td></tr>
+          <tr><td>2</td><td>ปาล์ม</td><td>60</td><td>26</td><td>±1</td><td>5.0</td><td>±0.1</td><td>5.20</td><td>±0.29</td></tr>
+          <tr><td>3</td><td>มะกอก</td><td>80</td><td>22</td><td>±1</td><td>5.0</td><td>±0.1</td><td>4.40</td><td>±0.28</td></tr>
+        </tbody>
+      </table>
+
+      <div class="hr"></div>
+
+      <h3>ทดลองที่ 3: $h_0 \to (U_\text{front},\ t_\text{dry})$ (ตรึง $\Delta T=40$ °C)</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>ครั้ง</th><th>h<sub>0</sub> (µm)</th><th>±δh (µm)</th><th>Δr (mm)</th><th>±δr</th><th>Δt (s)</th><th>±δt</th><th>U (mm/s)</th><th>±δU (mm/s)</th><th>t<sub>dry</sub> (s)</th><th>±δt<sub>dry</sub> (s)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>50</td><td>±5</td><td>38</td><td>±1</td><td>5.0</td><td>±0.1</td><td>7.60</td><td>±0.31</td><td>6.5</td><td>±0.2</td></tr>
+          <tr><td>2</td><td>100</td><td>±5</td><td>34</td><td>±1</td><td>5.0</td><td>±0.1</td><td>6.80</td><td>±0.31</td><td>9.2</td><td>±0.2</td></tr>
+          <tr><td>3</td><td>150</td><td>±5</td><td>30</td><td>±1</td><td>5.0</td><td>±0.1</td><td>6.00</td><td>±0.30</td><td>12.0</td><td>±0.2</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>6) กราฟการทดลอง (แนวทางพล็อต)</h2>
+      <ul>
+        <li><b>ทดลองที่ 1:</b> พล็อต $U_\text{front}$ vs $\Delta T$ พร้อม error bars — คาดแนวโน้มเพิ่มขึ้นเกือบเส้นตรง (ช่วงไม่กว้างมาก)</li>
+        <li><b>ทดลองที่ 2:</b> พล็อต $U_\text{front}$ vs $1/\mu$ — คาดแนวโน้มเส้นตรง (เพราะ $U\propto 1/\mu$)</li>
+        <li><b>ทดลองที่ 3:</b> พล็อต $U_\text{front}$ vs $h_0$ (เพิ่มขึ้น) และ/หรือ $t_\text{dry}$ vs $h_0$ (เพิ่มขึ้น)</li>
+      </ul>
+      <p class="note">Sheets/Excel: Scatter + Error bars; Trendline (Linear) และแสดงสมการ/ค่า $R^2$</p>
+    </div>
+
+    <div class="card">
+      <h2>7) สรุปผล (ตามการทดลอง)</h2>
+      <ul>
+        <li><b>ทดลองที่ 1:</b> เพิ่ม $\Delta T$ → ความชันแรงตึงผิวมากขึ้น → $U_\text{front}$ มากขึ้น → บริเวณศูนย์กลางแห้งเร็วขึ้น</li>
+        <li><b>ทดลองที่ 2:</b> ความหนืดมากขึ้น (น้ำมันหนืดกว่า/เย็นกว่า) → การไหลช้าลง → $U_\text{front}$ ลดลง</li>
+        <li><b>ทดลองที่ 3:</b> ฟิล์มหนาขึ้น $h_0$ → มีปริมาณน้ำมันให้ไหลมากขึ้น แต่แรงมารังโกนีต่อหน่วยปริมาตรลดลงบางส่วน; โดยรวม $U_\text{front}$ มักเพิ่มกับ $h_0$ ขณะ $t_\text{dry}$ เพิ่ม</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>8) อภิปรายผล & การพัฒนา</h2>
+      <ul>
+        <li><b>เหตุผลที่กราฟไม่เป๊ะ:</b> ฟิล์มไม่สม่ำเสมอ, การพาความร้อน/ลม, ความโค้งผิว (capillarity), พื้นผิวไม่เรียบ, คุณสมบัติน้ำมันเปลี่ยนตาม $T$</li>
+        <li><b>ปรับปรุง:</b> ใช้แผ่นโลหะหนาเพื่อรักษาอุณหภูมิสม่ำเสมอ, วัดแผนที่อุณหภูมิหลายตำแหน่ง, หาค่าเฉลี่ยจากหลายรอบ</li>
+        <li><b>ขั้นสูง:</b> วัดโปรไฟล์ความหนา $h(r,t)$, รวมเทอมแรงดันจากความโค้ง $p= -\gamma\,\partial^2 h/\partial x^2 + \rho g h$ เข้ากับสมการฟิล์มบาง, ทดลองเปรียบเทียบกับแบบจำลอง $R(t)$</li>
+      </ul>
+      <div class="foot">เช็กลิสต์: ระบุตัวแปรต้น/ตาม/ควบคุม, หน่วยครบ, ใส่วิธีคำนวณ $\delta$ ก่อนตาราง, ใช้ error bars + trendline อย่างเหมาะสม</div>
+    </div>
+
+  </div>
+</body>
+</html>

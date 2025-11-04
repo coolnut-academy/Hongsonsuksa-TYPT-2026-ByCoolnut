@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sweet Monochromator — HS Lab Pack</title>
+  <style>
+    :root{--bg:#0b0f17;--card:#111827;--ink:#e5e7eb;--muted:#9ca3af;--accent:#60a5fa;--good:#34d399;--warn:#fbbf24;--grid:#1f2937}
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,"Noto Sans Thai",sans-serif;line-height:1.6}
+    .wrap{max-width:1140px;margin:32px auto;padding:0 20px}
+    h1,h2,h3{line-height:1.25}
+    h1{font-size:clamp(28px,5vw,40px);margin:0 0 8px;font-weight:800}
+    h2{font-size:clamp(20px,4vw,30px);margin:32px 0 8px;font-weight:700;border-left:6px solid var(--accent);padding-left:12px}
+    h3{font-size:clamp(16px,3vw,22px);margin:20px 0 8px;font-weight:700;color:var(--good)}
+    p{margin:10px 0}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0));border:1px solid #1f2937;border-radius:16px;padding:18px 18px 8px;margin:18px 0}
+    .note{color:var(--muted);font-size:0.95rem}
+    .kbd{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:#0f172a;color:#bae6fd;border:1px solid #1e293b;padding:2px 6px;border-radius:6px;font-size:0.88rem}
+    table{width:100%;border-collapse:collapse;margin:10px 0 18px;background:rgba(255,255,255,0.02);border-radius:12px;overflow:hidden;overflow-x:auto;display:block}
+    thead,tbody,tr{display:table;width:100%;table-layout:fixed}
+    th,td{border-bottom:1px solid #1f2937;padding:8px 6px;text-align:right;font-size:clamp(12px,2vw,14px)}
+    th:first-child,td:first-child{text-align:center}
+    th{background:#0f172a;color:#cbd5e1;font-weight:700}
+    tr:last-child td{border-bottom:0}
+    .badge{display:inline-block;background:#0f172a;border:1px solid #1f2937;border-radius:999px;padding:3px 10px;margin-right:8px;color:#93c5fd;font-size:clamp(12px,2vw,14px)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+    .eq{padding:6px 10px;border-left:3px solid var(--warn);background:rgba(255,255,255,0.03);border-radius:8px;overflow-x:auto}
+    .hr{height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.2),transparent);margin:18px 0}
+    .pill{display:inline-block;padding:2px 10px;border-radius:999px;border:1px solid #1f2937;background:#0f172a;color:#a7f3d0;font-size:clamp(12px,2vw,14px)}
+    .foot{font-size:0.9rem;color:#9ca3af;margin-top:30px}
+    a{color:#93c5fd}
+    .back-btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;background:linear-gradient(135deg,var(--accent),var(--good));color:#fff;text-decoration:none;border-radius:12px;font-weight:600;margin-bottom:20px;transition:all 0.3s ease;box-shadow:0 4px 12px rgba(96,165,250,0.3)}
+    .back-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(96,165,250,0.4)}
+    .back-btn::before{content:'←';font-size:20px}
+    @media (max-width:768px){
+      .wrap{padding:0 16px;margin:20px auto}
+      .card{padding:14px 14px 6px;margin:14px 0}
+      .grid{grid-template-columns:1fr;gap:10px}
+      h2{margin:24px 0 6px}
+      table{font-size:11px}
+      th,td{padding:6px 4px}
+      ul{padding-left:20px}
+      li{margin:6px 0}
+    }
+    @media (max-width:480px){
+      h1{font-size:24px}
+      h2{font-size:18px}
+      h3{font-size:16px}
+      .back-btn{padding:10px 20px;font-size:14px}
+    }
+  </style>
+  <!-- MathJax -->
+  <script>
+    window.MathJax = { tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] }, svg: { fontCache: 'global' } };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+  <div class="wrap">
+    <a href="index.html" class="back-btn">กลับหน้าหลัก</a>
+    <h1>Sweet Monochromator — โมนอครอเมเตอร์หวานด้วยสารละลายน้ำตาล</h1>
+    <p class="note">เวอร์ชันอ่านง่ายสำหรับนักเรียน ม.ปลาย — ครบ 8 หัวข้อ พร้อมวิธีคำนวณความคลาดเคลื่อนก่อนตาราง</p>
+
+    <div class="card">
+      <h2>1) หัวข้อการทดลอง</h2>
+      <p><b>โจทย์:</b> ให้แสงขาวเชิงโพลาไรซ์เชิงเส้นผ่านคอลัมน์สารละลาย <b>น้ำตาลซูโครส</b> แล้วสังเกตแสงส่งผ่านผ่าน <b>แผ่นวิเคราะห์ (analyzer)</b> จะเห็นเป็นสีต่าง ๆ และเปลี่ยนสีได้เมื่อหมุนแผ่นวิเคราะห์ เป้าหมายคือ <b>สร้าง “โมโนโครเมเตอร์หวาน”</b> และ <b>ปรับให้แถบคลื่นแสงที่ผ่านมีแคบที่สุด</b> (แคบ = ค่าความกว้างครึ่งสูง FWHM เล็กสุด)</p>
+      <div class="grid">
+        <div><span class="badge">ตัวแปร A</span>ความยาวทางเดินแสง $l$ (dm)</div>
+        <div><span class="badge">ตัวแปร B</span>ความเข้มข้นสารละลาย $c$ (g/mL)</div>
+        <div><span class="badge">ตัวแปร C</span>มุมตั้งต้นของแผ่นวิเคราะห์ $\phi$ (°) เทียบกับโพลาไรเซอร์</div>
+      </div>
+      <p class="note">แนวคิด: น้ำตาลเป็นสสาร <i>ไครัล</i> ทำให้โพลาไรซ์หมุน (optical rotation) ที่ขึ้นกับความยาวคลื่น (optical rotatory dispersion). เมื่อตั้ง analyzer ที่มุมเหมาะสม จึงยอมให้เฉพาะช่วงคลื่นที่หมุนตรงเงื่อนไขผ่านได้ → เกิดสี</p>
+    </div>
+
+    <div class="card">
+      <h2>2) สมการที่ใช้ (ฉบับ ม.ปลาย)</h2>
+      <h3>การหมุนเชิงแสงของสารละลายน้ำตาล</h3>
+      <div class="eq">มุมหมุน: $$ \alpha(\lambda) = [\alpha](\lambda)\, l\, c $$
+      โดย $[\alpha](\lambda)$ คือ <i>specific rotation</i> (°·dm⁻¹·(g mL⁻¹)⁻¹), $l$ คือความยาวทางเดินแสง (dm), $c$ คือความเข้มข้น (g/mL)</div>
+      <h3>การเลือกคลื่นด้วยโพลาไรเซอร์–แอนาไลเซอร์</h3>
+      <div class="eq">กฎมาลุส: $$ I(\lambda) = I_0(\lambda)\,\cos^2\big(\phi - \alpha(\lambda)\big) $$
+      เมื่อ $\phi$ คือมุม analyzer เทียบกับแนวโพลาไรซ์เริ่มต้น</div>
+      <h3>การกระจายตัวของการหมุน (Optical Rotatory Dispersion; ORD)</h3>
+      <div class="eq">แบบจำลองง่าย: $$ [\alpha](\lambda) \approx \frac{A}{\lambda^2-\lambda_0^2} + B $$
+      หรือในช่วงแคบใช้เชิงเส้น $$ [\alpha](\lambda) \approx a + b\,(\lambda-\lambda_c) $$</div>
+      <p class="note">ความชัน $d\alpha/d\lambda$ มากขึ้น → เสถียรภาพของ “หน้าต่างความยาวคลื่น” ดีขึ้นและแคบลง เมื่อปรับ $l,c,\phi$ ให้เหมาะสม</p>
+      <h3>นิยามความกว้างแถบ</h3>
+      <div class="eq">ความกว้างครึ่งสูง (FWHM): $$ \Delta\lambda_{\rm FWHM} \text{ ของยอด } I(\lambda) $$</div>
+      <h3>การเผยแพร่ความไม่แน่นอน</h3>
+      <div class="eq">สำหรับ $\alpha=[\alpha]lc$: $$ \delta\alpha=\sqrt{(l c\,\delta[\alpha])^2+( [\alpha]c\,\delta l)^2+( [\alpha]l\,\delta c)^2} $$</div>
+      <div class="eq">สำหรับ $I=I_0\cos^2(\phi-\alpha)$ (ที่คง $I_0$): $$ \delta I \approx 2I_0\,|\cos(\phi-\alpha)\sin(\phi-\alpha)|\,\sqrt{(\delta\phi)^2+(\delta\alpha)^2} $$</div>
+    </div>
+
+    <div class="card">
+      <h2>3) การออกแบบการทดลอง (3 แบบ)</h2>
+      <h3>ทดลองที่ 1 — ผลของความยาวทางเดินแสง $l$</h3>
+      <ul>
+        <li><b>ต้น:</b> $l$ = 0.5, 1.0, 1.5 dm (ต่อท่อ/คิวเวตต์อนุกรม)</li>
+        <li><b>ตาม:</b> ความยาวคลื่นกลาง $\lambda_c$ (nm) และความกว้างแถบ $\Delta\lambda_{\rm FWHM}$ (nm)</li>
+        <li><b>ควบคุม:</b> $c$ คงที่ (เช่น 0.20 g/mL), $\phi$ คงที่ (เช่น 45°)</li>
+      </ul>
+      <p><span class="kbd">ขั้นตอน</span> ตั้งโพลาไรเซอร์–แอนาไลเซอร์, เติมสารละลายที่ความเข้มข้นคงที่, เปลี่ยนความยาวท่อ, ใช้กล้อง+เกรตติง (DVD) วัดสเปกตรัมเพื่ออ่าน $\lambda_c,\ \Delta\lambda$</p>
+      <div class="hr"></div>
+      <h3>ทดลองที่ 2 — ผลของความเข้มข้น $c$</h3>
+      <ul>
+        <li><b>ต้น:</b> $c$ = 0.10, 0.20, 0.30 g/mL</li>
+        <li><b>ตาม:</b> $\lambda_c,\ \Delta\lambda_{\rm FWHM}$</li>
+        <li><b>ควบคุม:</b> $l$ = 1.0 dm, $\phi$ = 45°</li>
+      </ul>
+      <p><span class="kbd">ขั้นตอน</span> เตรียมสารละลาย 3 ระดับ, วัดสเปกตรัมคล้ายเดิม</p>
+      <div class="hr"></div>
+      <h3>ทดลองที่ 3 — ผลของมุม analyzer ($\phi$)</h3>
+      <ul>
+        <li><b>ต้น:</b> $\phi$ = 30°, 45°, 60°</li>
+        <li><b>ตาม:</b> $\lambda_c,\ \Delta\lambda_{\rm FWHM}$</li>
+        <li><b>ควบคุม:</b> $l$ = 1.0 dm, $c$ = 0.20 g/mL</li>
+      </ul>
+      <p><span class="kbd">ขั้นตอน</span> หมุน analyzer ทีละค่าที่กำหนด, วัดยอดและความกว้างของสเปกตรัม</p>
+    </div>
+
+    <div class="card">
+      <h2>4) อุปกรณ์ (จำนวน/หน่วย)</h2>
+      <ul>
+        <li>แหล่งกำเนิดแสงขาว LED — <b>1 ชุด</b></li>
+        <li>โพลาไรเซอร์ + แอนาไลเซอร์แบบหมุนได้ (มีสเกลองศา) — <b>อย่างละ 1 อัน</b></li>
+        <li>ท่อแก้ว/คิวเวตต์ใสยาว 10–15 cm ต่ออนุกรมได้ — <b>2–3 ท่อน</b></li>
+        <li>ซูโครส (น้ำตาลทราย) — <b>~300 g</b></li>
+        <li>กระบอกตวง/ปิเปต/ขวดวัดปริมาตร 250 mL — <b>1 ชุด</b></li>
+        <li>ตาชั่งดิจิทัล (0.01 g) — <b>1 เครื่อง</b></li>
+        <li>แผ่น DVD (ใช้เป็นเกรตติง) + สมาร์ตโฟน (กล้อง) — <b>1 ชุด</b></li>
+        <li>ขาตั้ง + คลิปยึดออปติก + ฉากบังแสง — <b>ตามเหมาะสม</b></li>
+      </ul>
+      <p class="note">ความปลอดภัย: ระวังน้ำตาลเหนียวติดอุปกรณ์, ระวัง LED ร้อน, เว้นระยะตาจากลำแสง</p>
+    </div>
+
+    <div class="card">
+      <h2>5) ตารางข้อมูล + วิธีหาความคลาดเคลื่อน</h2>
+      <h3>หลักการวัดร่วม</h3>
+      <ul>
+        <li><span class="pill">ความยาวทางเดิน</span> $l$: ใช้เวอร์เนียร์ → $\delta l=\pm0.01$ dm</li>
+        <li><span class="pill">ความเข้มข้น</span> $c = m/ V$: $\delta c/c=\sqrt{(\delta m/m)^2+(\delta V/V)^2}$ โดย $\delta m=\pm0.01$ g, $\delta V=\pm1$ mL</li>
+        <li><span class="pill">มุม</span> $\phi$: อ่านสเกลหมุน → $\delta\phi=\pm1^\circ$</li>
+        <li><span class="pill">สเปกตรัม</span> $\lambda$: จากมุมเลี้ยวเบนของ DVD (คำนวณด้วยสูตรช่องแยก) หรือใช้แอปสเปกโตรสโกปี → $\delta\lambda=\pm5$ nm</li>
+        <li><span class="pill">FWHM</span> วัดจากกราฟ $I(\lambda)$ → $\delta(\Delta\lambda)=\pm5$ nm</li>
+      </ul>
+
+      <h3>ทดลองที่ 1: $l \to (\lambda_c,\Delta\lambda)$ (ตรึง $c=0.20$ g/mL, $\phi=45^\circ$)</h3>
+      <p class="note">ตัวอย่างแถวแรก: วัด $\lambda_c=560$ nm, $\Delta\lambda=80$ nm</p>
+      <table>
+        <thead>
+          <tr>
+            <th>ครั้ง</th><th>l (dm)</th><th>±δl</th><th>λ<sub>c</sub> (nm)</th><th>±δλ</th><th>Δλ<sub>FWHM</sub> (nm)</th><th>±δΔλ</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>0.50</td><td>±0.01</td><td>560</td><td>±5</td><td>80</td><td>±5</td></tr>
+          <tr><td>2</td><td>1.00</td><td>±0.01</td><td>530</td><td>±5</td><td>60</td><td>±5</td></tr>
+          <tr><td>3</td><td>1.50</td><td>±0.01</td><td>505</td><td>±5</td><td>45</td><td>±5</td></tr>
+        </tbody>
+      </table>
+
+      <div class="hr"></div>
+
+      <h3>ทดลองที่ 2: $c \to (\lambda_c,\Delta\lambda)$ (ตรึง $l=1.0$ dm, $\phi=45^\circ$)</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>ครั้ง</th><th>c (g/mL)</th><th>±δc</th><th>λ<sub>c</sub> (nm)</th><th>±δλ</th><th>Δλ<sub>FWHM</sub> (nm)</th><th>±δΔλ</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>0.10</td><td>±0.01</td><td>575</td><td>±5</td><td>85</td><td>±5</td></tr>
+          <tr><td>2</td><td>0.20</td><td>±0.01</td><td>530</td><td>±5</td><td>60</td><td>±5</td></tr>
+          <tr><td>3</td><td>0.30</td><td>±0.01</td><td>495</td><td>±5</td><td>48</td><td>±5</td></tr>
+        </tbody>
+      </table>
+
+      <div class="hr"></div>
+
+      <h3>ทดลองที่ 3: $\phi \to (\lambda_c,\Delta\lambda)$ (ตรึง $l=1.0$ dm, $c=0.20$ g/mL)</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>ครั้ง</th><th>φ (°)</th><th>±δφ</th><th>λ<sub>c</sub> (nm)</th><th>±δλ</th><th>Δλ<sub>FWHM</sub> (nm)</th><th>±δΔλ</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>30</td><td>±1</td><td>545</td><td>±5</td><td>75</td><td>±5</td></tr>
+          <tr><td>2</td><td>45</td><td>±1</td><td>530</td><td>±5</td><td>60</td><td>±5</td></tr>
+          <tr><td>3</td><td>60</td><td>±1</td><td>520</td><td>±5</td><td>55</td><td>±5</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>6) กราฟการทดลอง (แนวทางพล็อต)</h2>
+      <ul>
+        <li><b>ทดลองที่ 1:</b> พล็อต $\lambda_c$ และ $\Delta\lambda$ vs $l$ — คาดว่า $l$ มากขึ้นทำให้ $\lambda_c$ ขยับไปทางสีน้ำเงินและ $\Delta\lambda$ แคบลง</li>
+        <li><b>ทดลองที่ 2:</b> พล็อต $\lambda_c$ และ $\Delta\lambda$ vs $c$ — เข้มข้นมากขึ้นให้การหมุนมากขึ้น → คัดกรองแคบลง</li>
+        <li><b>ทดลองที่ 3:</b> พล็อต $\lambda_c$ และ $\Delta\lambda$ vs $\phi$ — มีตำแหน่งเหมาะสม (เช่นใกล้ 45°) ที่ได้แถบแคบสุด</li>
+      </ul>
+      <p class="note">Sheets/Excel: Scatter + Error bars; Trendline (Linear/Polynomial ตามรูปแบบ); รายงานค่า FWHM ชัดเจน</p>
+    </div>
+
+    <div class="card">
+      <h2>7) สรุปผล (ตามการทดลอง)</h2>
+      <ul>
+        <li><b>ทดลองที่ 1:</b> เพิ่ม $l$ → การหมุนรวม $\alpha=[\alpha]lc$ มากขึ้น → เลือกช่วงคลื่นได้เฉียบคมขึ้น ($\Delta\lambda$ ลด)</li>
+        <li><b>ทดลองที่ 2:</b> เพิ่ม $c$ → ผลเหมือนเพิ่ม $l$ (เพราะอยู่ในผลคูณเดียวกัน) → $\lambda_c$ ขยับและ $\Delta\lambda$ ลด</li>
+        <li><b>ทดลองที่ 3:</b> ปรับ $\phi$ ให้ตรงกับ $\alpha(\lambda)$ ของช่วงเป้าหมาย → เพิ่มสัดส่วนแสงที่ผ่านเฉพาะย่าน ทำให้แถบแคบลงในบางมุม</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>8) อภิปรายผล & การพัฒนา</h2>
+      <ul>
+        <li><b>เหตุผลที่ไม่เป๊ะ:</b> สเปกตรัมแหล่งกำเนิดไม่ราบเรียบ, ความผิดเพี้ยนของกล้อง/เกรตติง, การกระเจิงในสารละลาย, ความไม่สม่ำเสมอของ $c$ และอุณหภูมิ</li>
+        <li><b>ปรับปรุง:</b> ใช้หลอดโซเดียม/LED แคบเพื่อสอบเทียบ, ใช้คิวเวตต์ควบคุมอุณหภูมิ, วัด $[\alpha](\lambda)$ หลายค่าเพื่อประมาณพารามิเตอร์ $A,B$ ในแบบจำลอง</li>
+        <li><b>ขั้นสูง:</b> คำนวณ $I(\lambda)$ จากแบบจำลอง ORD แล้วฟิตกับสเปกตรัมจริง เพื่อดึง $\lambda_c$ และ FWHM อัตโนมัติ</li>
+      </ul>
+      <div class="foot">เช็กลิสต์: ระบุตัวแปรต้น/ตาม/ควบคุมชัด, หน่วยครบ, ใส่วิธีคำนวณความคลาดเคลื่อนก่อนตาราง, ใช้ error bars + trendline และรายงาน FWHM</div>
+    </div>
+
+  </div>
+</body>
+</html>

@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Magnetic Newton’s Cradle — HS Lab Pack</title>
+  <style>
+    :root{--bg:#0b0f17;--card:#111827;--ink:#e5e7eb;--muted:#9ca3af;--accent:#60a5fa;--good:#34d399;--warn:#fbbf24;--grid:#1f2937}
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,"Noto Sans Thai",sans-serif;line-height:1.6}
+    .wrap{max-width:1140px;margin:32px auto;padding:0 20px}
+    h1,h2,h3{line-height:1.25}
+    h1{font-size:clamp(28px,5vw,40px);margin:0 0 8px;font-weight:800}
+    h2{font-size:clamp(20px,4vw,30px);margin:32px 0 8px;font-weight:700;border-left:6px solid var(--accent);padding-left:12px}
+    h3{font-size:clamp(16px,3vw,22px);margin:20px 0 8px;font-weight:700;color:var(--good)}
+    p{margin:10px 0}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0));border:1px solid #1f2937;border-radius:16px;padding:18px 18px 8px;margin:18px 0}
+    .note{color:var(--muted);font-size:0.95rem}
+    .kbd{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:#0f172a;color:#bae6fd;border:1px solid #1e293b;padding:2px 6px;border-radius:6px;font-size:0.88rem}
+    table{width:100%;border-collapse:collapse;margin:10px 0 18px;background:rgba(255,255,255,0.02);border-radius:12px;overflow:hidden;overflow-x:auto;display:block}
+    thead,tbody,tr{display:table;width:100%;table-layout:fixed}
+    th,td{border-bottom:1px solid #1f2937;padding:8px 6px;text-align:right;font-size:clamp(12px,2vw,14px)}
+    th:first-child,td:first-child{text-align:center}
+    th{background:#0f172a;color:#cbd5e1;font-weight:700}
+    tr:last-child td{border-bottom:0}
+    .badge{display:inline-block;background:#0f172a;border:1px solid #1f2937;border-radius:999px;padding:3px 10px;margin-right:8px;color:#93c5fd;font-size:clamp(12px,2vw,14px)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+    .eq{padding:6px 10px;border-left:3px solid var(--warn);background:rgba(255,255,255,0.03);border-radius:8px;overflow-x:auto}
+    .hr{height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.2),transparent);margin:18px 0}
+    .pill{display:inline-block;padding:2px 10px;border-radius:999px;border:1px solid #1f2937;background:#0f172a;color:#a7f3d0;font-size:clamp(12px,2vw,14px)}
+    .foot{font-size:0.9rem;color:#9ca3af;margin-top:30px}
+    a{color:#93c5fd}
+    .back-btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;background:linear-gradient(135deg,var(--accent),var(--good));color:#fff;text-decoration:none;border-radius:12px;font-weight:600;margin-bottom:20px;transition:all 0.3s ease;box-shadow:0 4px 12px rgba(96,165,250,0.3)}
+    .back-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(96,165,250,0.4)}
+    .back-btn::before{content:'←';font-size:20px}
+    @media (max-width:768px){
+      .wrap{padding:0 16px;margin:20px auto}
+      .card{padding:14px 14px 6px;margin:14px 0}
+      .grid{grid-template-columns:1fr;gap:10px}
+      h2{margin:24px 0 6px}
+      table{font-size:11px}
+      th,td{padding:6px 4px}
+      ul{padding-left:20px}
+      li{margin:6px 0}
+    }
+    @media (max-width:480px){
+      h1{font-size:24px}
+      h2{font-size:18px}
+      h3{font-size:16px}
+      .back-btn{padding:10px 20px;font-size:14px}
+    }
+  </style>
+  <!-- MathJax -->
+  <script>
+    window.MathJax = { tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] }, svg: { fontCache: 'global' } };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+  <div class="wrap">
+    <a href="index.html" class="back-btn">กลับหน้าหลัก</a>
+    <h1>Magnetic Newton's Cradle — ลูกตุ้มนิวตันแบบแม่เหล็กไม่แตะกัน</h1>
+    <p class="note">เวอร์ชันอ่านง่ายสำหรับนักเรียน ม.ปลาย — ทำตามมาตรฐาน 8 หัวข้อ พร้อมวิธีคำนวณความคลาดเคลื่อนก่อนตาราง • อ้างอิงแนวโจทย์ “Magnetic Newton’s cradle”.</p>
+
+    <div class="card">
+      <h2>1) หัวข้อการทดลอง</h2>
+      <p><b>สถานการณ์:</b> แทนที่ลูกโลหะให้ชนกันแบบ Cradle ปกติ เราใช้ลูกตุ้มที่ปลายติดแม่เหล็กเนโอไดเมียมโดยหันขั้วให้ <b>ผลักกัน</b> ทำให้ลูกตุ้ม “ถ่ายทอดพลังงาน” ได้คล้ายของเดิมแต่ <b>ไม่สัมผัสกัน</b> และยังเกิดพฤติกรรมพิเศษ เช่น non-contact “collision”, โหมดต่อเนื่อง/หยุดชะงัก, และการดับด้วยกระแสวนไฟฟ้า (eddy current) หากมีแผ่นโลหะใกล้ ๆ</p>
+      <div class="grid">
+        <div><span class="badge">ตัวแปร A</span>ระยะห่างสมดุลระหว่างแม่เหล็ก $r_0$ (cm)</div>
+        <div><span class="badge">ตัวแปร B</span>ความแรงแม่เหล็ก (จำนวนแผ่นที่ซ้อน $N_m$)</div>
+        <div><span class="badge">ตัวแปร C</span>การหน่วง (มี/ไม่มี แผ่นโลหะตัวนำใกล้เส้นทางลูกตุ้ม)</div>
+      </div>
+      <p class="note">ข้อ 9 จากชุดอ้างอิง (สรุปคำบรรยายโจทย์): อธิบายและศึกษาการเคลื่อนที่ของ Magnetic Cradle เปรียบเทียบกับ Newton’s cradle ปกติ — เน้นแรงผลักแม่เหล็กและพฤติกรรมการถ่ายเทพลังงานแบบไม่ชน. </p>
+    </div>
+
+    <div class="card">
+      <h2>2) สมการที่ใช้ (ฉบับ ม.ปลาย)</h2>
+      <h3>แรงระหว่างไดโพลแม่เหล็ก (รูปแบบทั่วไป)</h3>
+      <div class="eq">สำหรับไดโพล $\mathbf m_1,\mathbf m_2$ ที่ห่างกันเวกเตอร์ $\mathbf r$:
+      $$ \mathbf F \;=\; \nabla\!\left(\frac{\mu_0}{4\pi r^3}\big[\mathbf m_1\!\cdot\!\mathbf m_2 - 3(\mathbf m_1\!\cdot\!\hat{\mathbf r})(\mathbf m_2\!\cdot\!\hat{\mathbf r})\big]\right) $$
+      ในแนวแกนและหันขั้วให้ผลักกันได้แนวโน้มกำลัง $F\propto r^{-4}$</div>
+      <h3>“สปริงแม่เหล็ก” ใกล้สมดุล</h3>
+      <div class="eq">ขยายรอบ $r=r_0$: $$ F(r)\approx F(r_0)+k_{\rm mag}(r-r_0),\quad k_{\rm mag}=\left|\frac{dF}{dr}\right|_{r_0}\propto r_0^{-5} $$</div>
+      <h3>ลูกตุ้มธรรมดา (มุมเล็ก)</h3>
+      <div class="eq">คาบ $T_0=2\pi\sqrt{\dfrac{\ell}{g}}$;\quad พลังงานเริ่มต้นจากมุม $\theta_0$: $E\approx m g\ell\,(1-\cos\theta_0)\approx \tfrac12 m g\ell\,\theta_0^2$</div>
+      <h3>สมการโมเดลง่ายสำหรับลูก $i$</h3>
+      <div class="eq">สำหรับมุมเบี่ยงเบนเล็ก $\theta_i$ (รวมแรงแม่เหล็กจากเพื่อนบ้าน):
+      $$ \ddot\theta_i + 2\zeta\omega_0\dot\theta_i + \omega_0^2\theta_i \;=\; \frac{1}{m\ell}\,F_{\rm mag}(\theta_{i\pm1}-\theta_i) $$
+      โดย $\omega_0=\sqrt{g/\ell}$, $\zeta$ แทนการหน่วงรวม (อากาศ/eddy current)</div>
+      <p class="note">แนวคิด: แม่เหล็กสร้าง “คัปปลิง” ระหว่างลูกตุ้ม → ถ่ายเทพลังงานได้แบบไม่ชน (คล้ายสปริงระหว่างลูกตุ้ม)</p>
+      <h3>การหน่วงจากกระแสวนไฟฟ้า (เชิงคุณภาพ)</h3>
+      <div class="eq">แผ่นโลหะตัวนำใกล้แม่เหล็กเคลื่อนที่ ⇒ กระแสไหลวนสร้างสนามต้านการเปลี่ยนแปลง ⇒ แรงหน่วง ~ สัดส่วนกับความเร็ว: $F_d\approx -\gamma v$</div>
+      <h3>การเผยแพร่ความไม่แน่นอน</h3>
+      <div class="eq">คูณ/หาร: $$ \frac{\delta y}{y}=\sqrt{\sum_i\Big(\frac{\delta a_i}{a_i}\Big)^2} $$
+      ตัวอย่าง: $T=\dfrac{\Delta t}{N}$ ⇒ $\dfrac{\delta T}{T}=\sqrt{\big(\tfrac{\delta (\Delta t)}{\Delta t}\big)^2+\big(\tfrac{\delta N}{N}\big)^2}$</div>
+    </div>
+
+    <div class="card">
+      <h2>3) การออกแบบการทดลอง (3 แบบ)</h2>
+      <h3>ทดลองที่ 1 — ผลของระยะแม่เหล็กสมดุล $r_0$ ต่อการถ่ายเทพลังงาน</h3>
+      <ul>
+        <li><b>ต้น:</b> $r_0$ (ปรับด้วยตำแหน่งหยุดลูกตุ้ม 2 ตัวกลาง)</li>
+        <li><b>ตาม:</b> ประสิทธิภาพการถ่ายโอนพลังงาน $\eta$ (%) = $\dfrac{A_{\rm out}}{A_{\rm in}}\times100$ (ใช้แอมพลิจูดลูกสุดท้ายเทียบลูกแรก หลังผ่าน 1 ชุดการแลก)</li>
+        <li><b>ควบคุม:</b> แม่เหล็ก/มวล/ความยาวเชือก/มุมเริ่ม $\theta_0$ คงที่</li>
+      </ul>
+      <p><span class="kbd">ขั้นตอน</span> ดึงลูกซ้ายสุดมุมเดียวกันทุกครั้ง, ปล่อย, วัดแอมพลิจูดลูกขวาสุดจากวิดีโอเฟรมสูง, ทำซ้ำ 3 ครั้ง/จุด $r_0$</p>
+      <div class="hr"></div>
+      <h3>ทดลองที่ 2 — ผลของความแรงแม่เหล็ก (จำนวนแผ่น $N_m$)</h3>
+      <ul>
+        <li><b>ต้น:</b> $N_m$ = 1, 2, 3 แผ่นแม่เหล็กซ้อน (รัศมีเท่ากัน)</li>
+        <li><b>ตาม:</b> $\eta$ และเวลาถ่ายเทพลังงานครั้งแรก $t_{\rm transfer}$</li>
+        <li><b>ควบคุม:</b> $r_0$, $\theta_0$ คงที่</li>
+      </ul>
+      <p><span class="kbd">ขั้นตอน</span> ซ้อนแม่เหล็กจำนวนต่างกันให้ขั้วผลักเหมือนเดิม, วัด $\eta$ และ $t_{\rm transfer}$</p>
+      <div class="hr"></div>
+      <h3>ทดลองที่ 3 — ผลของการหน่วงด้วยแผ่นโลหะ (Eddy current)</h3>
+      <ul>
+        <li><b>ต้น:</b> สถานะแผ่นโลหะ: <i>ไม่มี</i> / <i>อะลูมิเนียม 1 มม.</i> วางห่าง 5 mm ใต้เส้นทางลูกตุ้ม</li>
+        <li><b>ตาม:</b> คิวแฟกเตอร์ $Q$ จาก ring-down และ $\eta$</li>
+        <li><b>ควบคุม:</b> $r_0$, $N_m$, $\theta_0$ คงที่</li>
+      </ul>
+      <p><span class="kbd">ขั้นตอน</span> วัดซองแอมพลิจูดของลูกตุ้มเดี่ยว (ถอดลูกอื่นชั่วคราว) เพื่อหา $Q$ แล้วประกอบทั้งชุดวัด $\eta$ อีกครั้ง</p>
+    </div>
+
+    <div class="card">
+      <h2>4) อุปกรณ์ (จำนวน/หน่วย)</h2>
+      <ul>
+        <li>เฟรมแขวนลูกตุ้ม + เส้นเอ็นยาวเท่ากัน — <b>1 ชุด</b></li>
+        <li>ลูกตุ้ม 5 ลูก (ลูกเหล็ก/ไม้) พร้อมแม่เหล็กนีโอดิเมียมทรงกระบอก D≈10 mm — <b>5 ชุด</b></li>
+        <li>แผ่นแม่เหล็กสำรองสำหรับซ้อน (สำหรับปรับ $N_m$) — <b>6–10 แผ่น</b></li>
+        <li>สกรู/กาวร้อนสำหรับยึดแม่เหล็ก (หันขั้วเหมือนกันทุกลูก) — <b>ตามเหมาะสม</b></li>
+        <li>สเกลตำแหน่งปรับ $r_0$ (รางเลื่อนละเอียด) — <b>1 ชุด</b></li>
+        <li>กล้องวิดีโอ 240 fps (สมาร์ตโฟนได้) — <b>1 เครื่อง</b></li>
+        <li>ไมโครโฟน/แอปวัดเสียง (ดูคาบสั่น) — <b>1 เครื่อง</b></li>
+        <li>แผ่นอะลูมิเนียมหนา ~1 mm ขนาด ~10×20 cm (ทดสอบ eddy current) — <b>1 แผ่น</b></li>
+        <li>ฟองน้ำ/ยางรอง (กันกระแทก) — <b>1 แผ่น</b></li>
+      </ul>
+      <p class="note">ความปลอดภัย: แม่เหล็กนีโอดิเมียมแรงมาก ระวังหนีบมือ/แตกกระเด็น; ยึดแน่นก่อนทดลอง</p>
+    </div>
+
+    <div class="card">
+      <h2>5) ตารางข้อมูล + วิธีหาความคลาดเคลื่อน</h2>
+      <h3>หลักการวัดร่วม</h3>
+      <ul>
+        <li><span class="pill">มุมเริ่ม</span> $\theta_0$: ตั้งจากสเกลองศา → $\delta\theta=\pm1^\circ$</li>
+        <li><span class="pill">ระยะ</span> $r_0$: อ่านจากรางเลื่อน → $\delta r=\pm0.5$ mm</li>
+        <li><span class="pill">เวลา/ความถี่</span>: จากวิดีโอ 240 fps ⇒ $\delta t=\pm1/240$ s ≈ 0.0042 s</li>
+        <li><span class="pill">แอมพลิจูด</span> $A$: อ่านจากภาพพิกเซล → $\delta A/A\sim2\%$</li>
+        <li><span class="pill">ประสิทธิภาพ</span> $\eta=100\,A_{\rm out}/A_{\rm in}$ ⇒ $$\frac{\delta\eta}{\eta}=\sqrt{\Big(\tfrac{\delta A_{\rm out}}{A_{\rm out}}\Big)^2+\Big(\tfrac{\delta A_{\rm in}}{A_{\rm in}}\Big)^2}$$</li>
+        <li><span class="pill">คิวแฟกเตอร์</span> $Q$: จากซอง $x_k$ กับ $x_{k+N}$ ⇒ $\delta=\ln(x_k/x_{k+N})$, $Q=\pi N/\delta$; กำหนด $\delta x/x\sim5\%$ เพื่อประเมิน $\delta Q$</li>
+      </ul>
+
+      <h3>ทดลองที่ 1: $r_0\to\eta$ (ตรึง $\theta_0=10^\circ$, $N_m=2$ แผ่น)</h3>
+      <p class="note">ตัวอย่างแถวแรก: $A_{in}=6.0$ cm, $A_{out}=4.2$ cm ⇒ $\eta=70.0\%$; ถ้า $\delta A/A=2\%$ ทั้งคู่ ⇒ $\delta\eta/\eta=\sqrt{0.02^2+0.02^2}=0.0283$ ⇒ $\delta\eta≈2.0\%$</p>
+      <table>
+        <thead>
+          <tr>
+            <th>ครั้ง</th><th>r<sub>0</sub> (cm)</th><th>±δr (cm)</th><th>A<sub>in</sub> (cm)</th><th>A<sub>out</sub> (cm)</th><th>η (%)</th><th>±δη (%)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>1.2</td><td>±0.05</td><td>6.0</td><td>4.2</td><td>70.0</td><td>±2.0</td></tr>
+          <tr><td>2</td><td>1.6</td><td>±0.05</td><td>6.0</td><td>4.7</td><td>78.3</td><td>±2.2</td></tr>
+          <tr><td>3</td><td>2.0</td><td>±0.05</td><td>6.0</td><td>5.1</td><td>85.0</td><td>±2.4</td></tr>
+          <tr><td>4</td><td>2.4</td><td>±0.05</td><td>6.0</td><td>4.6</td><td>76.7</td><td>±2.2</td></tr>
+        </tbody>
+      </table>
+
+      <div class="hr"></div>
+
+      <h3>ทดลองที่ 2: $N_m\to(\eta,t_{\rm transfer})$ (ตรึง $r_0=2.0$ cm)</h3>
+      <p class="note">คาดว่าเพิ่ม $N_m$ ⇒ แรงผลัก/คัปปลิงแรงขึ้น ⇒ การถ่ายเทพลังงานเร็วขึ้น แต่ถ้าแรงมากเกินไปอาจสะท้อนกลับก่อนถ่ายเทเต็ม</p>
+      <table>
+        <thead>
+          <tr>
+            <th>ครั้ง</th><th>N<sub>m</sub> (แผ่น)</th><th>A<sub>in</sub> (cm)</th><th>A<sub>out</sub> (cm)</th><th>η (%)</th><th>±δη (%)</th><th>t<sub>transfer</sub> (s)</th><th>±δt (s)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>1</td><td>6.0</td><td>4.6</td><td>76.7</td><td>±2.2</td><td>0.54</td><td>±0.004</td></tr>
+          <tr><td>2</td><td>2</td><td>6.0</td><td>5.1</td><td>85.0</td><td>±2.4</td><td>0.47</td><td>±0.004</td></tr>
+          <tr><td>3</td><td>3</td><td>6.0</td><td>5.0</td><td>83.3</td><td>±2.4</td><td>0.45</td><td>±0.004</td></tr>
+        </tbody>
+      </table>
+
+      <div class="hr"></div>
+
+      <h3>ทดลองที่ 3: แผ่นโลหะ (eddy) \to (Q,\eta)</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>ครั้ง</th><th>สภาพแผ่น</th><th>Q</th><th>หมายเหตุการอ่านซอง</th><th>η (%)</th><th>±δη (%)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>ไม่มีแผ่น</td><td>120</td><td>อ่านยอดห่าง 8 คาบ</td><td>85.0</td><td>±2.4</td></tr>
+          <tr><td>2</td><td>มี Al 1 mm</td><td>60</td><td>เหมือนเดิม</td><td>68.3</td><td>±2.1</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>6) กราฟการทดลอง (แนวทางพล็อต)</h2>
+      <ul>
+        <li><b>ทดลองที่ 1:</b> พล็อต $\eta$ vs $r_0$ — มักมีค่าที่เหมาะสม (สูงสุด) กลาง ๆ; เพิ่ม error bars จาก $\delta\eta$ และ $\delta r$</li>
+        <li><b>ทดลองที่ 2:</b> พล็อต $\eta$ และ $t_{\rm transfer}$ vs $N_m$ — ใช้แกนซ้าย/ขวา หรือพล็อตแยกกราฟ</li>
+        <li><b>ทดลองที่ 3:</b> พล็อต $Q$ และ $\eta$ แบบแท่งเปรียบเทียบ “ไม่มีแผ่น” vs “มีแผ่น Al”</li>
+      </ul>
+      <p class="note">Sheets/Excel: Scatter + Error bars; Trendline (Polynomial สำหรับกรณีมีจุดเหมาะสม) พร้อมสมการ/ $R^2$</p>
+    </div>
+
+    <div class="card">
+      <h2>7) สรุปผล (ตามการทดลอง)</h2>
+      <ul>
+        <li><b>ทดลองที่ 1:</b> ระยะ $r_0$ มีผลกับคัปปลิงแม่เหล็ก (ผ่าน $k_{\rm mag}\propto r_0^{-5}$) ⇒ มีจุดที่ถ่ายเทพลังงานได้มีประสิทธิภาพสูงสุด</li>
+        <li><b>ทดลองที่ 2:</b> เพิ่มจำนวนแผ่นแม่เหล็กทำให้คัปปลิงแรงขึ้น ⇒ ถ่ายเทพลังงานเร็วขึ้นและโดยรวมดีขึ้นจนถึงระดับหนึ่ง</li>
+        <li><b>ทดลองที่ 3:</b> แผ่นตัวนำใกล้ ๆ ลด $Q$ อย่างชัดเจน (eddy current damping) ⇒ ประสิทธิภาพ $\eta$ ลดตาม</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>8) อภิปรายผล & การพัฒนา</h2>
+      <ul>
+        <li><b>เหตุผลที่ไม่เป๊ะ:</b> แม่เหล็กไม่ใช่ไดโพลสมบูรณ์ (ขนาดจำกัด), แนวแกนไม่ตรง, พื้นที่หน้าตัดต่างกัน, แรงเสียดทานอากาศ/จุดหมุน</li>
+        <li><b>ปรับปรุง:</b> ใช้จุดหมุน low-friction (ลูกปืน/ใบมีด), ฟิตค่าพารามิเตอร์ไดโพลเชิงทดลองจากกราฟ $F(r)$, สอบเทียบ $r_0$ ด้วยเกจ์เลื่อน</li>
+        <li><b>ขั้นสูง:</b> วิเคราะห์สเปกตรัมโหมดรวม–แตก (normal modes) ของโซ่ลูกตุ้มแม่เหล็ก, ทดลองสร้าง localized breather แบบที่รายงานในวรรณกรรม</li>
+      </ul>
+      <div class="foot">เช็กลิสต์: ระบุตัวแปรต้น/ตาม/ควบคุมชัด, หน่วยครบ, ใส่วิธีคำนวณ $\delta$ ก่อนตาราง, ใช้ error bars + trendline อย่างเหมาะสม</div>
+    </div>
+
+  </div>
+</body>
+</html>

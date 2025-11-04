@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Flipo Flip Dynamics — HS Lab Pack</title>
+  <style>
+    :root{--bg:#0b0f17;--card:#111827;--ink:#e5e7eb;--muted:#9ca3af;--accent:#60a5fa;--good:#34d399;--warn:#fbbf24;--grid:#1f2937}
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,"Noto Sans Thai",sans-serif;line-height:1.6}
+    .wrap{max-width:1140px;margin:32px auto;padding:0 20px}
+    h1,h2,h3{line-height:1.25}
+    h1{font-size:clamp(28px,5vw,40px);margin:0 0 8px;font-weight:800}
+    h2{font-size:clamp(20px,4vw,30px);margin:32px 0 8px;font-weight:700;border-left:6px solid var(--accent);padding-left:12px}
+    h3{font-size:clamp(16px,3vw,22px);margin:20px 0 8px;font-weight:700;color:var(--good)}
+    p{margin:10px 0}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0));border:1px solid #1f2937;border-radius:16px;padding:18px 18px 8px;margin:18px 0}
+    .note{color:var(--muted);font-size:0.95rem}
+    .kbd{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:#0f172a;color:#bae6fd;border:1px solid #1e293b;padding:2px 6px;border-radius:6px;font-size:0.88rem}
+    table{width:100%;border-collapse:collapse;margin:10px 0 18px;background:rgba(255,255,255,0.02);border-radius:12px;overflow:hidden;overflow-x:auto;display:block}
+    thead,tbody,tr{display:table;width:100%;table-layout:fixed}
+    th,td{border-bottom:1px solid #1f2937;padding:8px 6px;text-align:right;font-size:clamp(12px,2vw,14px)}
+    th:first-child,td:first-child{text-align:center}
+    th{background:#0f172a;color:#cbd5e1;font-weight:700}
+    tr:last-child td{border-bottom:0}
+    .badge{display:inline-block;background:#0f172a;border:1px solid #1f2937;border-radius:999px;padding:3px 10px;margin-right:8px;color:#93c5fd;font-size:clamp(12px,2vw,14px)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+    .eq{padding:6px 10px;border-left:3px solid var(--warn);background:rgba(255,255,255,0.03);border-radius:8px;overflow-x:auto}
+    .hr{height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.2),transparent);margin:18px 0}
+    .pill{display:inline-block;padding:2px 10px;border-radius:999px;border:1px solid #1f2937;background:#0f172a;color:#a7f3d0;font-size:clamp(12px,2vw,14px)}
+    .foot{font-size:0.9rem;color:#9ca3af;margin-top:30px}
+    a{color:#93c5fd}
+    .back-btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;background:linear-gradient(135deg,var(--accent),var(--good));color:#fff;text-decoration:none;border-radius:12px;font-weight:600;margin-bottom:20px;transition:all 0.3s ease;box-shadow:0 4px 12px rgba(96,165,250,0.3)}
+    .back-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(96,165,250,0.4)}
+    .back-btn::before{content:'←';font-size:20px}
+    @media (max-width:768px){
+      .wrap{padding:0 16px;margin:20px auto}
+      .card{padding:14px 14px 6px;margin:14px 0}
+      .grid{grid-template-columns:1fr;gap:10px}
+      h2{margin:24px 0 6px}
+      table{font-size:11px}
+      th,td{padding:6px 4px}
+      ul{padding-left:20px}
+      li{margin:6px 0}
+    }
+    @media (max-width:480px){
+      h1{font-size:24px}
+      h2{font-size:18px}
+      h3{font-size:16px}
+      .back-btn{padding:10px 20px;font-size:14px}
+    }
+  </style>
+  <!-- MathJax -->
+  <script>
+    window.MathJax = { tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] }, svg: { fontCache: 'global' } };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+  <div class="wrap">
+    <a href="index.html" class="back-btn">กลับหน้าหลัก</a>
+    <h1>Flipo Flip Dynamics — การเคลื่อนที่ของของเล่นไม่กลมที่กลิ้งและพลิกได้หลายครั้ง</h1>
+    <p class="note">เวอร์ชันอ่านง่ายสำหรับนักเรียน ม.ปลาย — ทำตามมาตรฐาน 8 หัวข้อ พร้อมวิธีคำนวณความคลาดเคลื่อน</p>
+
+    <div class="card">
+      <h2>1) หัวข้อการทดลอง</h2>
+      <p><b>คำถามใหญ่:</b> ทำไมของเล่น <em>Flipo Flip</em> ซึ่งรูปร่างไม่กลมจึงกลิ้ง/พลิกต่อเนื่องได้หลายครั้ง? ปัจจัยอะไร (เรขาคณิต พื้นผิว เริ่มวาง) ที่ทำให้จำนวนพลิก ระยะกลิ้ง และความเร็วต่างกัน?</p>
+      <div class="grid">
+        <div><span class="badge">ตัวแปร A</span>เรขาคณิตชิ้นงาน (เช่น ความกว้าง <em>w</em> ต่อเส้นผ่านศูนย์กลางสมมูล <em>D</em>)</div>
+        <div><span class="badge">ตัวแปร B</span>สภาพผิวสัมผัส/สัมประสิทธิ์เสียดทาน $\mu$ (ผ้าเฟลท์/กระดาษ/อะคริลิก)</div>
+        <div><span class="badge">ตัวแปร C</span>เงื่อนไขเริ่มวาง: มุมเอียงเริ่มต้น $\theta_0$ หรือแรงผลักเริ่มต้น $v_0$</div>
+      </div>
+      <p class="note">พื้นหลัง: ของเล่นประเภทนี้เกี่ยวข้องกับรูปทรงอย่าง <i>Steinmetz bicylinder</i>, โชว์พฤติกรรม "กลิ้งได้แม้ไม่กลม" เพราะรูปทรงทำให้จุดศูนย์ถ่วงยกขึ้น–ลดลงเป็นจังหวะพร้อมข้อจำกัดไม่ลื่นไถล</p>
+    </div>
+
+    <div class="card">
+      <h2>2) สมการที่ใช้ (ฉบับ ม.ปลาย)</h2>
+      <h3>พลังงานกลและการกลิ้ง</h3>
+      <div class="eq">สมมติกลิ้งโดยไม่ไถล: $$ T = \tfrac12 m v_{\mathrm{cm}}^2 + \tfrac12 I_{\mathrm{cm}}\,\omega^2,\qquad v_{\mathrm{cm}} = \omega\,R_\mathrm{eff}(\theta) $$</div>
+      <div class="eq">ศักย์โน้มถ่วงขึ้นกับมุมสัมผัส: $$ V(\theta)= m g\,h(\theta) $$</div>
+      <p class="note">สำหรับรูปร่างไม่กลม $R_\mathrm{eff}(\theta)$ และความสูงศูนย์ถ่วง $h(\theta)$ เปลี่ยนตามมุมสัมผัส $\theta$ → เกิดการแลกเปลี่ยน $T \leftrightarrow V$ เป็นจังหวะ</p>
+      <h3>สมดุลแรงเสียดทานและการไม่ไถล</h3>
+      <div class="eq">เงื่อนไขไม่ไถล (ประมาณ): $$ |a_t|\le \mu_s g,\qquad a_t\approx R_\mathrm{eff}\,\dot\omega + \dot R_\mathrm{eff}\,\omega $$</div>
+      <p class="note">หากเกินเงื่อนไข จะเกิดไถลบางช่วง → สูญเสียพลังงานมากขึ้น</p>
+      <h3>กำลังสูญเสียจากเสียดทานกลิ้ง/ไถล</h3>
+      <div class="eq">กำลังสูญเสียโดยสเกลลิ่ง: $$ P_f \propto \mu\,N\,v_{\mathrm{contact}} \approx \mu\,m g\, \omega\,R_\mathrm{eff} $$</div>
+      <h3>ปริมาณที่สังเกตง่าย</h3>
+      <div class="eq">ความเร็วเฉลี่ย: $$ v_{\rm avg}=\frac{\Delta s}{\Delta t},\qquad \frac{\delta v}{v}=\sqrt{\big(\tfrac{\delta s}{\Delta s}\big)^2+\big(\tfrac{\delta t}{\Delta t}\big)^2} $$</div>
+      <div class="eq">อัตราการพลิกเฉลี่ย: $$ f_{\rm flip}=\frac{N_{\rm flip}}{t_{\rm total}},\qquad \delta f\approx f\,\sqrt{\big(\tfrac{\delta N}{N}\big)^2+\big(\tfrac{\delta t}{t}\big)^2} $$</div>
+    </div>
+
+    <div class="card">
+      <h2>3) การออกแบบการทดลอง (3 แบบ)</h2>
+      <h3>ทดลองที่ 1 — ผลของมุมเริ่มต้น $\theta_0$</h3>
+      <ul>
+        <li><b>ต้น:</b> $\theta_0$ (°)</li>
+        <li><b>ตาม:</b> จำนวนครั้งที่พลิกทั้งหมด $N_{\rm flip}$, ระยะรวม $s$ (cm), ความเร็วเฉลี่ย $v_{\rm avg}$</li>
+        <li><b>ควบคุม:</b> แบบเรขาคณิตเดียวกัน, ผิวสัมผัสเดียวกัน</li>
+      </ul>
+      <p><span class="kbd">ขั้นตอน</span> ตั้งแท่นองศาให้วางของเล่นที่ $\theta_0=10,20,30,40,50$°; ปล่อยโดยไม่ให้แรงผลัก; ถ่ายวิดีโอ 240 fps และวัด $N_{\rm flip},\ s,\ t$</p>
+      <div class="hr"></div>
+      <h3>ทดลองที่ 2 — ผลของผิวสัมผัส/เสียดทาน $\mu$ (ตรึง $\theta_0$)</h3>
+      <ul>
+        <li><b>ต้น:</b> ประเภทผิว (เฟลท์/กระดาษ/อะคริลิก) → $\mu$ ต่างกัน</li>
+        <li><b>ตาม:</b> $N_{\rm flip},\ s,\ v_{\rm avg}$</li>
+        <li><b>ควบคุม:</b> เรขาคณิตเดียวกัน, $\theta_0=20$°</li>
+      </ul>
+      <p><span class="kbd">ขั้นตอน</span> ทดสอบบนผิว 3 แบบ; บันทึก $N_{\rm flip},\ s,\ t$ → คำนวณ $v_{\rm avg}$</p>
+      <div class="hr"></div>
+      <h3>ทดลองที่ 3 — ผลของเรขาคณิตชิ้นงาน (อัตราส่วน w/D)</h3>
+      <ul>
+        <li><b>ต้น:</b> แบบเรขาคณิต (A: แคบ, B: มาตรฐาน, C: กว้าง)</li>
+        <li><b>ตาม:</b> $N_{\rm flip},\ s,\ v_{\rm avg}$</li>
+        <li><b>ควบคุม:</b> ผิวสัมผัสเดียวกัน, $\theta_0=20$°</li>
+      </ul>
+      <p><span class="kbd">ขั้นตอน</span> ใช้ชิ้นงาน 3 แบบ (เช่น w/D = 0.35, 0.45, 0.55); ทำซ้ำ 3 ครั้งต่อแบบ; วัด $N_{\rm flip},\ s,\ t$</p>
+    </div>
+
+    <div class="card">
+      <h2>4) อุปกรณ์ (จำนวน/หน่วย)</h2>
+      <ul>
+        <li>ของเล่น Flipo Flip หรือแบบจำลอง 3D print — <b>1 ชิ้น</b> (หรือ 3 ชิ้นต่างเรขาคณิต)</li>
+        <li>พื้นผิวทดสอบ 3 แบบ (เฟลท์/กระดาษ/อะคริลิก) — <b>อย่างละ 1 แผ่น</b></li>
+        <li>แท่นองศาปรับได้ (ตั้งมุมเริ่มวาง) — <b>1 ชุด</b></li>
+        <li>กล้องวิดีโอ 240 fps (สมาร์ตโฟนได้) — <b>1 เครื่อง</b></li>
+        <li>สเกล/ไม้บรรทัดยาว 100 cm — <b>1 อัน</b></li>
+        <li>เวอร์เนียร์/คาลิปเปอร์ — <b>1 อัน</b> (วัด w, D)</li>
+        <li>ซอฟต์แวร์วิเคราะห์วิดีโอ (เช่น Tracker) — <b>1 ชุด</b></li>
+      </ul>
+      <p class="note">ความปลอดภัย: วางแท่นให้มั่นคง, ระวังชิ้นงานตกจากโต๊ะ</p>
+    </div>
+
+    <div class="card">
+      <h2>5) ตารางข้อมูล + วิธีหาความคลาดเคลื่อน</h2>
+      <h3>หลักการวัดร่วม</h3>
+      <ul>
+        <li><span class="pill">มุมเริ่มต้น</span> $\theta_0$: ตั้งจากสเกลองศา → $\delta\theta=\pm1$°</li>
+        <li><span class="pill">ระยะ</span> $s$: อ่านจากสเกลบนโต๊ะ → $\delta s=\pm0.1$ cm</li>
+        <li><span class="pill">เวลา</span> $t$: จากวิดีโอ 240 fps → $\delta t=\pm(1/240)$ s $\approx\pm0.0042$ s</li>
+        <li><span class="pill">จำนวนพลิก</span> $N$: นับด้วยตา → $\delta N=\pm0.5$ ครั้ง</li>
+        <li><span class="pill">ความเร็วเฉลี่ย</span> $v_{\rm avg}=s/t$: $$\frac{\delta v}{v}=\sqrt{\big(\tfrac{\delta s}{s}\big)^2+\big(\tfrac{\delta t}{t}\big)^2}$$</li>
+        <li><span class="pill">อัตราพลิกเฉลี่ย</span> $f=N/t$: $$\frac{\delta f}{f}=\sqrt{\big(\tfrac{\delta N}{N}\big)^2+\big(\tfrac{\delta t}{t}\big)^2}$$</li>
+      </ul>
+
+      <h3>ทดลองที่ 1: $\theta_0 \to (N_{\rm flip}, s, v_{\rm avg})$ (ผิวกระดาษ, แบบ B)</h3>
+      <p class="note">ตัวอย่างแถวแรก: $s=85.0$ cm, $t=7.20$ s → $v=11.81$ cm/s; $$\tfrac{\delta v}{v}=\sqrt{(0.1/85)^2+(0.0042/7.20)^2}=0.0017\Rightarrow\delta v\approx0.02\ \text{cm/s}$$</p>
+      <table>
+        <thead>
+          <tr>
+            <th>ครั้ง</th><th>θ<sub>0</sub> (°)</th><th>±δθ</th><th>N<sub>flip</sub></th><th>±δN</th><th>s (cm)</th><th>±δs</th><th>t (s)</th><th>±δt</th><th>v<sub>avg</sub> (cm/s)</th><th>±δv</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>10</td><td>±1</td><td>11</td><td>±0.5</td><td>85.0</td><td>±0.1</td><td>7.20</td><td>±0.004</td><td>11.81</td><td>±0.02</td></tr>
+          <tr><td>2</td><td>20</td><td>±1</td><td>14</td><td>±0.5</td><td>108.0</td><td>±0.1</td><td>8.60</td><td>±0.004</td><td>12.56</td><td>±0.02</td></tr>
+          <tr><td>3</td><td>30</td><td>±1</td><td>16</td><td>±0.5</td><td>124.0</td><td>±0.1</td><td>9.10</td><td>±0.004</td><td>13.63</td><td>±0.03</td></tr>
+          <tr><td>4</td><td>40</td><td>±1</td><td>17</td><td>±0.5</td><td>131.0</td><td>±0.1</td><td>9.30</td><td>±0.004</td><td>14.09</td><td>±0.03</td></tr>
+          <tr><td>5</td><td>50</td><td>±1</td><td>16</td><td>±0.5</td><td>126.0</td><td>±0.1</td><td>9.00</td><td>±0.004</td><td>14.00</td><td>±0.03</td></tr>
+        </tbody>
+      </table>
+
+      <div class="hr"></div>
+
+      <h3>ทดลองที่ 2: ผิวสัมผัส/เสียดทาน $\mu \to (N, s, v)$ (ตรึง $\theta_0=20$°, แบบ B)</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>ครั้ง</th><th>พื้นผิว</th><th>N<sub>flip</sub></th><th>±δN</th><th>s (cm)</th><th>±δs</th><th>t (s)</th><th>±δt</th><th>v<sub>avg</sub> (cm/s)</th><th>±δv</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>อะคริลิก (µ ต่ำ)</td><td>18</td><td>±0.5</td><td>138.0</td><td>±0.1</td><td>9.10</td><td>±0.004</td><td>15.16</td><td>±0.03</td></tr>
+          <tr><td>2</td><td>กระดาษ (µ กลาง)</td><td>14</td><td>±0.5</td><td>108.0</td><td>±0.1</td><td>8.60</td><td>±0.004</td><td>12.56</td><td>±0.02</td></tr>
+          <tr><td>3</td><td>เฟลท์ (µ สูง)</td><td>9</td><td>±0.5</td><td>72.0</td><td>±0.1</td><td>7.80</td><td>±0.004</td><td>9.23</td><td>±0.02</td></tr>
+        </tbody>
+      </table>
+
+      <div class="hr"></div>
+
+      <h3>ทดลองที่ 3: เรขาคณิต (w/D) \to (N, s, v) (ตรึงผิวกระดาษ, $\theta_0=20$°)</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>ครั้ง</th><th>แบบ</th><th>w/D</th><th>N<sub>flip</sub></th><th>±δN</th><th>s (cm)</th><th>±δs</th><th>t (s)</th><th>±δt</th><th>v<sub>avg</sub> (cm/s)</th><th>±δv</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>A (แคบ)</td><td>0.35</td><td>12</td><td>±0.5</td><td>96.0</td><td>±0.1</td><td>8.40</td><td>±0.004</td><td>11.43</td><td>±0.02</td></tr>
+          <tr><td>2</td><td>B (มาตรฐาน)</td><td>0.45</td><td>14</td><td>±0.5</td><td>108.0</td><td>±0.1</td><td>8.60</td><td>±0.004</td><td>12.56</td><td>±0.02</td></tr>
+          <tr><td>3</td><td>C (กว้าง)</td><td>0.55</td><td>11</td><td>±0.5</td><td>90.0</td><td>±0.1</td><td>8.80</td><td>±0.004</td><td>10.23</td><td>±0.02</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>6) กราฟการทดลอง (แนวทางพล็อต)</h2>
+      <ul>
+        <li><b>ทดลองที่ 1:</b> พล็อต $N_{\rm flip}$ vs $\theta_0$ (คาดเพิ่มแล้วราบที่มุมสูง), หรือ $v_{\rm avg}$ vs $\theta_0$ พร้อม error bars</li>
+        <li><b>ทดลองที่ 2:</b> พล็อต $N_{\rm flip}$ vs $\mu$ (คาดลดลงเมื่อ $\mu$ เพิ่ม), หรือ $v_{\rm avg}$ vs $1/\mu$</li>
+        <li><b>ทดลองที่ 3:</b> พล็อต $N_{\rm flip}$ vs $w/D$ (อาจพีกที่แบบมาตรฐาน), และ $v_{\rm avg}$ vs $w/D$</li>
+      </ul>
+      <p class="note">Sheets/Excel: Scatter + Error bars; Trendline แบบ Polynomial (กรณีมีพีก) หรือ Linear ตามรูปแบบข้อมูล</p>
+    </div>
+
+    <div class="card">
+      <h2>7) สรุปผล (ตามการทดลอง)</h2>
+      <ul>
+        <li><b>ทดลองที่ 1:</b> เพิ่มมุมเริ่มต้น $\theta_0$ ให้พลังศักย์เริ่มมากขึ้น → พลิกได้มาก/เร็วขึ้น จนถึงระดับที่อิ่มตัว</li>
+        <li><b>ทดลองที่ 2:</b> ผิวเสียดทานมาก → สูญเสียมาก → จำนวนพลิกและระยะรวมลดลง</li>
+        <li><b>ทดลองที่ 3:</b> เรขาคณิตมีจุดเหมาะสม (มาตรฐาน) ที่บาลานซ์ <i>ความเสถียร</i> และ <i>โมเมนต์ความเฉื่อย</i> จึงได้จำนวนพลิกมากสุด</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>8) อภิปรายผล & การพัฒนา</h2>
+      <ul>
+        <li><b>เหตุผลที่ไม่เป๊ะ:</b> ไถลบางช่วง, $R_\mathrm{eff}(\theta)$ และ $h(\theta)$ ไม่ทราบรูป, การชนปลายขอบ, ผิวโต๊ะไม่เรียบ</li>
+        <li><b>ปรับปรุง:</b> ใช้รางนำเส้นตรง, 3D print แบบที่ทราบเรขาคณิตแน่ชัด, ใช้กล้องความเร็วสูงขึ้น, วิเคราะห์เฟรม–ต่อ–เฟรมของตำแหน่งจุดสัมผัส</li>
+        <li><b>ขั้นสูง:</b> ทำแผนที่ $h(\theta)$ และ $R_\mathrm{eff}(\theta)$ จาก CAD; ใช้วิธีลากรางจ์เชิงปรับแก้ (modified Lagrange) เพื่อแก้สมการรวมข้อจำกัดการไม่ไถลและการกระแทก</li>
+      </ul>
+      <div class="foot">เช็กลิสต์: ระบุ "ต้น/ตาม/ควบคุม" ชัด, หน่วยครบ, ใส่วิธีคำนวณ $\delta$ ก่อนตาราง, ใช้ error bars + trendline อย่างเหมาะสม</div>
+    </div>
+
+  </div>
+</body>
+</html>

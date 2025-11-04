@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Submerged Crater — HS Lab Pack</title>
+  <style>
+    :root{--bg:#0b0f17;--card:#111827;--ink:#e5e7eb;--muted:#9ca3af;--accent:#60a5fa;--good:#34d399;--warn:#fbbf24;--grid:#1f2937}
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,"Noto Sans Thai",sans-serif;line-height:1.6}
+    .wrap{max-width:1140px;margin:32px auto;padding:0 20px}
+    h1,h2,h3{line-height:1.25}
+    h1{font-size:clamp(28px,5vw,40px);margin:0 0 8px;font-weight:800}
+    h2{font-size:clamp(20px,4vw,30px);margin:32px 0 8px;font-weight:700;border-left:6px solid var(--accent);padding-left:12px}
+    h3{font-size:clamp(16px,3vw,22px);margin:20px 0 8px;font-weight:700;color:var(--good)}
+    p{margin:10px 0}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0));border:1px solid #1f2937;border-radius:16px;padding:18px 18px 8px;margin:18px 0}
+    .note{color:var(--muted);font-size:0.95rem}
+    .kbd{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:#0f172a;color:#bae6fd;border:1px solid #1e293b;padding:2px 6px;border-radius:6px;font-size:0.88rem}
+    table{width:100%;border-collapse:collapse;margin:10px 0 18px;background:rgba(255,255,255,0.02);border-radius:12px;overflow:hidden;overflow-x:auto;display:block}
+    thead,tbody,tr{display:table;width:100%;table-layout:fixed}
+    th,td{border-bottom:1px solid #1f2937;padding:8px 6px;text-align:right;font-size:clamp(12px,2vw,14px)}
+    th:first-child,td:first-child{text-align:center}
+    th{background:#0f172a;color:#cbd5e1;font-weight:700}
+    tr:last-child td{border-bottom:0}
+    .badge{display:inline-block;background:#0f172a;border:1px solid #1f2937;border-radius:999px;padding:3px 10px;margin-right:8px;color:#93c5fd;font-size:clamp(12px,2vw,14px)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+    .eq{padding:6px 10px;border-left:3px solid var(--warn);background:rgba(255,255,255,0.03);border-radius:8px;overflow-x:auto}
+    .hr{height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.2),transparent);margin:18px 0}
+    .pill{display:inline-block;padding:2px 10px;border-radius:999px;border:1px solid #1f2937;background:#0f172a;color:#a7f3d0;font-size:clamp(12px,2vw,14px)}
+    .foot{font-size:0.9rem;color:#9ca3af;margin-top:30px}
+    a{color:#93c5fd}
+    .back-btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;background:linear-gradient(135deg,var(--accent),var(--good));color:#fff;text-decoration:none;border-radius:12px;font-weight:600;margin-bottom:20px;transition:all 0.3s ease;box-shadow:0 4px 12px rgba(96,165,250,0.3)}
+    .back-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(96,165,250,0.4)}
+    .back-btn::before{content:'←';font-size:20px}
+    @media (max-width:768px){
+      .wrap{padding:0 16px;margin:20px auto}
+      .card{padding:14px 14px 6px;margin:14px 0}
+      .grid{grid-template-columns:1fr;gap:10px}
+      h2{margin:24px 0 6px}
+      table{font-size:11px}
+      th,td{padding:6px 4px}
+      ul{padding-left:20px}
+      li{margin:6px 0}
+    }
+    @media (max-width:480px){
+      h1{font-size:24px}
+      h2{font-size:18px}
+      h3{font-size:16px}
+      .back-btn{padding:10px 20px;font-size:14px}
+    }
+  </style>
+  <!-- MathJax -->
+  <script>
+    window.MathJax = { tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] }, svg: { fontCache: 'global' } };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+  <div class="wrap">
+    <a href="index.html" class="back-btn">กลับหน้าหลัก</a>
+    <h1>Submerged Crater — ปากปล่องใต้น้ำจากการปล่อยทรายลงในน้ำ</h1>
+    <p class="note">เวอร์ชันอ่านง่ายสำหรับนักเรียน ม.ปลาย — ทำตามมาตรฐาน 8 หัวข้อ พร้อมวิธีคำนวณความคลาดเคลื่อนก่อนตาราง</p>
+
+    <div class="card">
+      <h2>1) หัวข้อการทดลอง</h2>
+      <p><b>คำถามใหญ่:</b> เมื่อปล่อยทราย/เม็ดวัสดุในภาชนะที่มีน้ำ ทำไมถึงเกิด "ปากปล่อง" (crater) ใต้น้ำ และรูปทรง/ขนาดขึ้นอยู่กับอะไรบ้าง?</p>
+      <div class="grid">
+        <div><span class="badge">ตัวแปร A</span>อัตราการไหลของเม็ดทราย $Q_g$ (g/s)</div>
+        <div><span class="badge">ตัวแปร B</span>ขนาดเกรน $d$ (mm)</div>
+        <div><span class="badge">ตัวแปร C</span>ความลึกของน้ำ $H_w$ (cm) หรือความสูงปล่อย $h$ (cm)</div>
+      </div>
+      <p class="note">ภาพรวมฟิสิกส์: เม็ดทรายตกผ่านน้ำด้วยความเร็วจำกัด (terminal velocity) ก่อให้เกิดเจ็ททรายและกระแสน้ำวนเฉพาะที่ เม็ดกระทบแล้วไหลบนพื้นเป็นสันและลาดด้วยมุมใกล้ <i>angle of repose</i> จึงเกิดปากปล่อง</p>
+    </div>
+
+    <div class="card">
+      <h2>2) สมการที่ใช้ (ฉบับ ม.ปลาย)</h2>
+      <h3>การตกของเม็ดทรายในของไหล (แนวโน้ม)</h3>
+      <div class="eq">เรย์โนลด์ของอนุภาค: $$ \mathrm{Re}_p=\frac{\rho_w v_t d}{\mu_w} $$</div>
+      <div class="eq">ค่าสมการแรงต้านแบบง่าย: $$ m g' = \tfrac12 C_d\,\rho_w A v_t^2,\ \ g'=(\rho_g-\rho_w)g/\rho_g $$</div>
+      <div class="eq">กรณีเม็ดเล็ก (สโตกส์): $$ v_t\;\approx\;\frac{(\rho_g-\rho_w) g d^2}{18\mu_w} $$</div>
+      <p class="note">ในห้องแล็บ มักอยู่ระหว่างสโตกส์กับต้านทานกำลังสอง จึงใช้เป็นสเกลลิ่งเพื่อเข้าใจแนวโน้ม</p>
+      <h3>มุมพักตัว (Angle of Repose)</h3>
+      <div class="eq">$$ \tan\theta_r \;\approx\; \mu_{\rm eff} $$</div>
+      <p class="note">ทรายแห้ง $\theta_r\sim 30$–$35^\circ$ ในน้ำมักเล็กลงเล็กน้อยขึ้นกับเกรน</p>
+      <h3>สเกลลิ่งขนาดปากปล่อง (แนวคิด)</h3>
+      <div class="eq">เส้นผ่านศูนย์กลางปากปล่อง $D_c$ และความลึก $h_c$ มักเพิ่มกับพลังงานจลน์/โมเมนตัมที่ตกกระทบ: $$ D_c\ \text{หรือ}\ h_c \;\propto\; Q_g^{\alpha}\, v_t^{\beta} $$</div>
+      <p class="note">ในงาน ม.ปลาย เราจะทดสอบเสียงตอบรับเชิงเส้น/พลัง (linear/power law) จากข้อมูลทดลอง</p>
+      <h3>การเผยแพร่ความไม่แน่นอน</h3>
+      <div class="eq">คูณ/หาร: $$ \frac{\delta y}{y} = \sqrt{\sum_i\big(\tfrac{\delta a_i}{a_i}\big)^2} $$</div>
+      <div class="eq">อัตราการไหลกรานูลาร์ $Q_g=\Delta m/\Delta t$: $$ \frac{\delta Q_g}{Q_g}=\sqrt{\big(\tfrac{\delta m}{\Delta m}\big)^2+\big(\tfrac{\delta t}{\Delta t}\big)^2} $$</div>
+    </div>
+
+    <div class="card">
+      <h2>3) การออกแบบการทดลอง (3 แบบ)</h2>
+      <h3>ทดลองที่ 1 — ผลของอัตราการไหล $Q_g$</h3>
+      <ul>
+        <li><b>ต้น:</b> $Q_g$ (g/s) — ปรับช่องปล่อยหรืออัตราตัก</li>
+        <li><b>ตาม:</b> เส้นผ่านศูนย์กลางปากปล่อง $D_c$ (cm), ความลึก $h_c$ (cm)</li>
+        <li><b>ควบคุม:</b> เกรนชนิดเดียว/ขนาดเดียว $d$, ความลึกน้ำ $H_w$, ความสูงปล่อย $h$</li>
+      </ul>
+      <p><span class="kbd">ขั้นตอน</span> ตั้ง $d=0.5$ mm, $H_w=10$ cm, $h=5$ cm; ปรับ $Q_g\approx 5,10,15,20$ g/s; ปล่อย 30 s; วัด $D_c,h_c$ จากภาพด้านบน/ด้านข้าง</p>
+      <div class="hr"></div>
+      <h3>ทดลองที่ 2 — ผลของขนาดเกรน $d$ (ตรึง $Q_g$)</h3>
+      <ul>
+        <li><b>ต้น:</b> $d$ (mm) — ใช้ทรายร่อนขนาด 0.3, 0.5, 0.8 mm</li>
+        <li><b>ตาม:</b> $D_c,h_c$</li>
+        <li><b>ควบคุม:</b> $Q_g=10$ g/s, $H_w=10$ cm, $h=5$ cm</li>
+      </ul>
+      <p><span class="kbd">ขั้นตอน</span> ปล่อย 30 s ต่อชุด; วัด $D_c,h_c$ และมุมลาด $\theta_r$ บริเวณผนังปล่อง</p>
+      <div class="hr"></div>
+      <h3>ทดลองที่ 3 — ผลของความลึกน้ำ $H_w$ (ตรึง $Q_g,d$)</h3>
+      <ul>
+        <li><b>ต้น:</b> $H_w$ (cm) — 6, 10, 14 cm</li>
+        <li><b>ตาม:</b> $D_c,h_c$ และเวลาพัฒนา $t_{50}$ (เวลาที่ $D_c$ ถึง 50% ของค่าท้าย)</li>
+        <li><b>ควบคุม:</b> $Q_g=10$ g/s, $d=0.5$ mm, $h=5$ cm</li>
+      </ul>
+      <p><span class="kbd">ขั้นตอน</span> เปลี่ยนระดับน้ำ; บันทึกวิดีโอจากด้านบน; วัด $D_c(t)$ → หา $t_{50}$</p>
+    </div>
+
+    <div class="card">
+      <h2>4) อุปกรณ์ (จำนวน/หน่วย)</h2>
+      <ul>
+        <li>ตู้ปลา/บีกเกอร์ใสขนาด ≥10 L — <b>1 ใบ</b></li>
+        <li>ทรายร่อน 3 ขนาด (0.3/0.5/0.8 mm) — <b>ชนิดละ ~1 kg</b></li>
+        <li>กรวยปล่อยพร้อมวาล์ว/ช่องปรับ — <b>1 ชุด</b></li>
+        <li>เครื่องชั่งดิจิทัล (ความละเอียด 0.1 g) — <b>1 เครื่อง</b></li>
+        <li>นาฬิกาจับเวลา — <b>1 เรือน</b></li>
+        <li>ไม้บรรทัด/เทปสเกลกันน้ำ — <b>1 ชุด</b></li>
+        <li>กล้องวิดีโอ 60–120 fps (สมาร์ตโฟนได้) — <b>1 เครื่อง</b></li>
+        <li>ไฟส่องสว่าง — <b>ตามเหมาะสม</b></li>
+        <li>ถาดรอง/ตาข่ายกรองทราย — <b>1 ชุด</b></li>
+      </ul>
+      <p class="note">ความปลอดภัย: ระวังน้ำหกและพื้นลื่น; ใช้ตะแกรงกรองเพื่อไม่ให้ท่อระบายอุดตัน</p>
+    </div>
+
+    <div class="card">
+      <h2>5) ตารางข้อมูล + วิธีหาความคลาดเคลื่อน</h2>
+      <h3>วิธีคำนวณความคลาดเคลื่อน (ใช้ร่วมกัน)</h3>
+      <ul>
+        <li><span class="pill">มวล</span> $\Delta m$: ชั่งก่อน–หลัง 30 s → $\delta m=\pm0.2$ g</li>
+        <li><span class="pill">เวลา</span> $\Delta t$: จับเวลา → $\delta t=\pm0.2$ s</li>
+        <li><span class="pill">อัตราไหล</span> $Q_g=\Delta m/\Delta t$: $$\frac{\delta Q_g}{Q_g}=\sqrt{\big(\tfrac{0.2}{\Delta m}\big)^2+\big(\tfrac{0.2}{\Delta t}\big)^2}$$</li>
+        <li><span class="pill">ระยะ</span> $D_c,h_c$: อ่านจากสเกลภาพ → $\delta D=\delta h=\pm0.1$ cm</li>
+        <li><span class="pill">มุม</span> $\theta_r$: จากโปรแทรกเตอร์ในภาพ → $\delta\theta=\pm1^\circ$</li>
+      </ul>
+
+      <h3>ทดลองที่ 1: $Q_g \to (D_c,h_c)$ (ตรึง $d=0.5$ mm, $H_w=10$ cm)</h3>
+      <p class="note">ตัวอย่างแถวแรก: $\Delta m=150$ g ใน $\Delta t=30$ s → $Q_g=5.00$ g/s; $$\tfrac{\delta Q_g}{Q_g}=\sqrt{(0.2/150)^2+(0.2/30)^2}=0.0068\Rightarrow\delta Q_g\approx0.034\ \text{g/s}$$</p>
+      <table>
+        <thead>
+          <tr>
+            <th>ครั้ง</th><th>Δm (g)</th><th>Δt (s)</th><th>Q<sub>g</sub> (g/s)</th><th>±δQ<sub>g</sub></th><th>D<sub>c</sub> (cm)</th><th>±δD</th><th>h<sub>c</sub> (cm)</th><th>±δh</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>150.0</td><td>30.0</td><td>5.00</td><td>±0.03</td><td>5.6</td><td>±0.1</td><td>1.9</td><td>±0.1</td></tr>
+          <tr><td>2</td><td>300.0</td><td>30.0</td><td>10.00</td><td>±0.03</td><td>7.2</td><td>±0.1</td><td>2.7</td><td>±0.1</td></tr>
+          <tr><td>3</td><td>450.0</td><td>30.0</td><td>15.00</td><td>±0.03</td><td>8.4</td><td>±0.1</td><td>3.3</td><td>±0.1</td></tr>
+          <tr><td>4</td><td>600.0</td><td>30.0</td><td>20.00</td><td>±0.04</td><td>9.3</td><td>±0.1</td><td>3.8</td><td>±0.1</td></tr>
+        </tbody>
+      </table>
+
+      <div class="hr"></div>
+
+      <h3>ทดลองที่ 2: $d \to (D_c,h_c,\theta_r)$ (ตรึง $Q_g=10$ g/s)</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>ครั้ง</th><th>d (mm)</th><th>D<sub>c</sub> (cm)</th><th>±δD</th><th>h<sub>c</sub> (cm)</th><th>±δh</th><th>θ<sub>r</sub> (°)</th><th>±δθ</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>0.3</td><td>6.8</td><td>±0.1</td><td>2.6</td><td>±0.1</td><td>28.5</td><td>±1</td></tr>
+          <tr><td>2</td><td>0.5</td><td>7.2</td><td>±0.1</td><td>2.7</td><td>±0.1</td><td>27.0</td><td>±1</td></tr>
+          <tr><td>3</td><td>0.8</td><td>7.9</td><td>±0.1</td><td>3.0</td><td>±0.1</td><td>25.5</td><td>±1</td></tr>
+        </tbody>
+      </table>
+
+      <div class="hr"></div>
+
+      <h3>ทดลองที่ 3: $H_w \to (D_c,h_c,t_{50})$ (ตรึง $Q_g=10$ g/s, $d=0.5$ mm)</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>ครั้ง</th><th>H<sub>w</sub> (cm)</th><th>±δH (cm)</th><th>D<sub>c</sub> (cm)</th><th>±δD</th><th>h<sub>c</sub> (cm)</th><th>±δh</th><th>t<sub>50</sub> (s)</th><th>±δt (s)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>6.0</td><td>±0.1</td><td>7.0</td><td>±0.1</td><td>2.6</td><td>±0.1</td><td>8.2</td><td>±0.2</td></tr>
+          <tr><td>2</td><td>10.0</td><td>±0.1</td><td>7.2</td><td>±0.1</td><td>2.7</td><td>±0.1</td><td>9.0</td><td>±0.2</td></tr>
+          <tr><td>3</td><td>14.0</td><td>±0.1</td><td>7.5</td><td>±0.1</td><td>2.9</td><td>±0.1</td><td>10.1</td><td>±0.2</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>6) กราฟการทดลอง (แนวทางพล็อต)</h2>
+      <ul>
+        <li><b>ทดลองที่ 1:</b> พล็อต $D_c$ และ $h_c$ vs $Q_g$ (ลองทั้งเส้นตรงและ power: $y=aQ_g^b$)</li>
+        <li><b>ทดลองที่ 2:</b> พล็อต $D_c,h_c$ vs $d$ และ $\theta_r$ vs $d$ (มุมพักตัวลดลงเล็กน้อยเมื่อเกรนใหญ่ขึ้น)</li>
+        <li><b>ทดลองที่ 3:</b> พล็อต $D_c$ vs $H_w$ และ $t_{50}$ vs $H_w$ (น้ำลึกขึ้น → การพัฒนาอาจช้าลง)</li>
+      </ul>
+      <p class="note">Sheets/Excel: Scatter + Error bars; Trendline (Linear/Power) พร้อมสมการ/ค่า $R^2$</p>
+    </div>
+
+    <div class="card">
+      <h2>7) สรุปผล (ตามการทดลอง)</h2>
+      <ul>
+        <li><b>ทดลองที่ 1:</b> เพิ่ม $Q_g$ → พลังงาน/โมเมนตัมตกกระทบมากขึ้น → ปากปล่องกว้างและลึกขึ้น</li>
+        <li><b>ทดลองที่ 2:</b> เกรนใหญ่ขึ้น ($d$ เพิ่ม) → ตกเร็วขึ้น/ไหลบนผนังได้ไกลขึ้น → $D_c$ และ $h_c$ มีแนวโน้มเพิ่ม; $\theta_r$ ลดลงเล็กน้อยในน้ำ</li>
+        <li><b>ทดลองที่ 3:</b> น้ำลึกขึ้น ($H_w$ เพิ่ม) → กระแสน้ำรอบเจ็ทเปลี่ยน → ขนาดปากปล่องและเวลาพัฒนามีแนวโน้มเพิ่มเล็กน้อย</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>8) อภิปรายผล & การพัฒนา</h2>
+      <ul>
+        <li><b>เหตุผลที่ไม่เป๊ะ:</b> ปฏิสัมพันธ์สองเฟส (น้ำ–กรานูลาร์) ซับซ้อน, การไหลกลับ (recirculation), การแผ่ของเม็ดเมื่อชนกัน, ความไม่สม่ำเสมอของขนาดเกรน</li>
+        <li><b>ปรับปรุง:</b> ใช้การติดสเกลในภาพสองมุม (top/side), ใช้วิธีนับพิกเซลจากภาพเพื่อวัด $D_c,h_c$ ให้ละเอียด, ทำซ้ำ ≥3 ครั้ง/จุด</li>
+        <li><b>ขั้นสูง:</b> วัดความเร็ว $v_t$ จากวิดีโอสโลว์และคำนวณ $\mathrm{Re}_p$, ทดลองเปลี่ยนความหนืดของน้ำ (สารละลายกลีเซอรีน) และเปรียบเทียบสเกลลิ่ง</li>
+      </ul>
+      <div class="foot">เช็กลิสต์: ระบุตัวแปรต้น/ตาม/ควบคุมชัด, หน่วยครบ, ใส่วิธีคำนวณ $\delta$ ก่อนตาราง, ใช้ error bars + trendline อย่างเหมาะสม</div>
+    </div>
+
+  </div>
+</body>
+</html>

@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Singing Ruler — HS Lab Pack</title>
+  <style>
+    :root{--bg:#0b0f17;--card:#111827;--ink:#e5e7eb;--muted:#9ca3af;--accent:#60a5fa;--good:#34d399;--warn:#fbbf24;--grid:#1f2937}
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,"Noto Sans Thai",sans-serif;line-height:1.6}
+    .wrap{max-width:1140px;margin:32px auto;padding:0 20px}
+    h1,h2,h3{line-height:1.25}
+    h1{font-size:clamp(28px,5vw,40px);margin:0 0 8px;font-weight:800}
+    h2{font-size:clamp(20px,4vw,30px);margin:32px 0 8px;font-weight:700;border-left:6px solid var(--accent);padding-left:12px}
+    h3{font-size:clamp(16px,3vw,22px);margin:20px 0 8px;font-weight:700;color:var(--good)}
+    p{margin:10px 0}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0));border:1px solid #1f2937;border-radius:16px;padding:18px 18px 8px;margin:18px 0}
+    .note{color:var(--muted);font-size:0.95rem}
+    .kbd{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:#0f172a;color:#bae6fd;border:1px solid #1e293b;padding:2px 6px;border-radius:6px;font-size:0.88rem}
+    table{width:100%;border-collapse:collapse;margin:10px 0 18px;background:rgba(255,255,255,0.02);border-radius:12px;overflow:hidden;overflow-x:auto;display:block}
+    thead,tbody,tr{display:table;width:100%;table-layout:fixed}
+    th,td{border-bottom:1px solid #1f2937;padding:8px 6px;text-align:right;font-size:clamp(12px,2vw,14px)}
+    th:first-child,td:first-child{text-align:center}
+    th{background:#0f172a;color:#cbd5e1;font-weight:700}
+    tr:last-child td{border-bottom:0}
+    .badge{display:inline-block;background:#0f172a;border:1px solid #1f2937;border-radius:999px;padding:3px 10px;margin-right:8px;color:#93c5fd;font-size:clamp(12px,2vw,14px)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+    .eq{padding:6px 10px;border-left:3px solid var(--warn);background:rgba(255,255,255,0.03);border-radius:8px;overflow-x:auto}
+    .hr{height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.2),transparent);margin:18px 0}
+    .pill{display:inline-block;padding:2px 10px;border-radius:999px;border:1px solid #1f2937;background:#0f172a;color:#a7f3d0;font-size:clamp(12px,2vw,14px)}
+    .foot{font-size:0.9rem;color:#9ca3af;margin-top:30px}
+    a{color:#93c5fd}
+    .back-btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;background:linear-gradient(135deg,var(--accent),var(--good));color:#fff;text-decoration:none;border-radius:12px;font-weight:600;margin-bottom:20px;transition:all 0.3s ease;box-shadow:0 4px 12px rgba(96,165,250,0.3)}
+    .back-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(96,165,250,0.4)}
+    .back-btn::before{content:'←';font-size:20px}
+    @media (max-width:768px){
+      .wrap{padding:0 16px;margin:20px auto}
+      .card{padding:14px 14px 6px;margin:14px 0}
+      .grid{grid-template-columns:1fr;gap:10px}
+      h2{margin:24px 0 6px}
+      table{font-size:11px}
+      th,td{padding:6px 4px}
+      ul{padding-left:20px}
+      li{margin:6px 0}
+    }
+    @media (max-width:480px){
+      h1{font-size:24px}
+      h2{font-size:18px}
+      h3{font-size:16px}
+      .back-btn{padding:10px 20px;font-size:14px}
+    }
+  </style>
+  <!-- MathJax -->
+  <script>
+    window.MathJax = { tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] }, svg: { fontCache: 'global' } };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+  <div class="wrap">
+    <a href="index.html" class="back-btn">กลับหน้าหลัก</a>
+    <h1>The Singing Ruler — ไม้บรรทัดร้องเพลง (คานยื่นสั่น + ความถี่เสียง)</h1>
+    <p class="note">เวอร์ชันอ่านง่ายสำหรับนักเรียน ม.ปลาย — ทำตามมาตรฐาน 8 หัวข้อ พร้อมวิธีคำนวณความคลาดเคลื่อนก่อนตาราง • แนวคิดจากโจทย์ “The singing ruler”.</p>
+
+    <div class="card">
+      <h2>1) หัวข้อการทดลอง</h2>
+      <p><b>สถานการณ์:</b> หนีบไม้บรรทัดที่ปลายด้านหนึ่งไว้กับโต๊ะ (คานยื่น/ cantilever) แล้วสะบัด/ดีดปลายอีกด้าน จะได้เสียงความถี่คมชัด</p>
+      <p><b>คำถามใหญ่:</b> ความถี่เสียงและคุณภาพเสียง (ความคมชัด/การดับ) ขึ้นกับ <i>ความยาวส่วนยื่น</i> $L$, <i>ความหนา/ความกว้าง</i> $(t,b)$ และ <i>มวลที่ปลาย</i> $m_{\rm tip}$ อย่างไร?</p>
+      <div class="grid">
+        <div><span class="badge">ตัวแปร A</span>ความยาวส่วนยื่น $L$ (cm)</div>
+        <div><span class="badge">ตัวแปร B</span>เรขาคณิต/วัสดุของไม้บรรทัด ($t,b,E,\rho$)</div>
+        <div><span class="badge">ตัวแปร C</span>มวลปลายคาน $m_{\rm tip}$ (g) (เช่น ดินน้ำมัน)</div>
+      </div>
+      <p class="note">แนวคิดจากใบงานโจทย์: ไม้บรรทัดทำหน้าที่เหมือนคานยื่นสม่ำเสมอ สั่นโค้งงอและแผ่เสียงตามโหมดธรรมชาติ <i>fundamental</i> เป็นเสียงหลักที่ได้ยิน.</p>
+    </div>
+
+    <div class="card">
+      <h2>2) สมการที่ใช้ (ฉบับ ม.ปลาย)</h2>
+      <h3>ความถี่ธรรมชาติของคานยื่น (Euler–Bernoulli)</h3>
+      <div class="eq">$$ f_n = \frac{\beta_n^2}{2\pi L^2}\sqrt{\frac{EI}{\rho A}}\,,\qquad n=1,2,3,\dots $$
+      โดย $\beta_1\approx1.875,\ \beta_2\approx4.694,\ I=\tfrac{b t^3}{12},\ A= b t $</div>
+      <p class="note">สำหรับโหมดแรก: $\displaystyle f_1 \propto \frac{t}{L^2}\sqrt{\frac{E}{\rho}}$ (กว้าง $b$ ตัดกันในอัตราส่วน $\sqrt{I/A}$)</p>
+      <h3>ผลของมวลที่ปลายคาน</h3>
+      <div class="eq">ความถี่ลดลงโดยคร่าว ๆ: $$ f_1(m_{\rm tip}) \approx \frac{f_1(0)}{\sqrt{1+\dfrac{m_{\rm tip}}{\alpha m_{\rm beam}}}}\,,\quad \alpha\approx0.236 $$
+      โดย $m_{\rm beam}=\rho A L$ คือมวลคานส่วนที่ยื่น (effective mass ของโหมดแรก~$\alpha m_{\rm beam}$)</div>
+      <h3>การวัดความคมชัดของเสียง (คิวแฟกเตอร์)</h3>
+      <div class="eq">ซองสั่นอิสระ: $x(t)=A_0 e^{-\pi f t/Q}\cos(2\pi f t+\phi)$,\quad <i>log decrement</i> $\delta=\ln\frac{x_k}{x_{k+1}}$,\ $Q=\pi/\delta$</div>
+      <h3>การเผยแพร่ความไม่แน่นอน</h3>
+      <div class="eq">คูณ/หาร: $$ \frac{\delta y}{y} = \sqrt{\sum_i\big(\tfrac{\delta a_i}{a_i}\big)^2} $$
+      ตัวอย่างความถี่จาก FFT โดยเวลาบันทึก $T_{\rm obs}$: $\delta f\approx1/T_{\rm obs}$</div>
+    </div>
+
+    <div class="card">
+      <h2>3) การออกแบบการทดลอง (3 แบบ)</h2>
+      <h3>ทดลองที่ 1 — อิทธิพลของความยาวส่วนยื่น $L$</h3>
+      <ul>
+        <li><b>ต้น:</b> $L$ = 10, 12, 14, 16 cm</li>
+        <li><b>ตาม:</b> ความถี่หลัก $f_1$ (Hz)</li>
+        <li><b>ควบคุม:</b> ไม้บรรทัดชนิดเดียว (วัสดุ/หนา/กว้างคงที่), ไม่มีมวลปลาย</li>
+      </ul>
+      <p><span class="kbd">ขั้นตอน</span> หนีบไม้ด้วยคลิป/โต๊ะให้ระยะยื่นตามกำหนด, ดีดเบา ๆ, อัดเสียงที่ 48 kHz ~ 5 s, หา $f_1$ จากสเปกตรัม</p>
+      <div class="hr"></div>
+      <h3>ทดลองที่ 2 — อิทธิพลของความหนา $t$ / วัสดุ</h3>
+      <ul>
+        <li><b>ต้น:</b> เปลี่ยนไม้บรรทัดต่างชนิด (เช่น พลาสติกบาง, พลาสติกหนา, โลหะบาง) หรือซ้อน 2 ชิ้น (ประมาณ $t_{\rm eff}\uparrow$)</li>
+        <li><b>ตาม:</b> $f_1$ (Hz)</li>
+        <li><b>ควบคุม:</b> $L$ คงที่ (เช่น 14 cm), ไม่มีมวลปลาย</li>
+      </ul>
+      <p><span class="kbd">ขั้นตอน</span> วัด $t,b$ ด้วยเวอร์เนียร์, บันทึกเสียง, เปรียบเทียบ $f_1$ กับสเกลลิ่ง $f\propto t\sqrt{E/\rho}$</p>
+      <div class="hr"></div>
+      <h3>ทดลองที่ 3 — อิทธิพลของมวลปลาย $m_{\rm tip}$</h3>
+      <ul>
+        <li><b>ต้น:</b> $m_{\rm tip}$ = 0, 2, 4, 6 g (ดินน้ำมันติดปลาย)</li>
+        <li><b>ตาม:</b> $f_1$ และคิวแฟกเตอร์ $Q$</li>
+        <li><b>ควบคุม:</b> วัสดุ/เรขาคณิตเดียวกัน, $L$ คงที่ (เช่น 14 cm)</li>
+      </ul>
+      <p><span class="kbd">ขั้นตอน</span> ชั่งดินน้ำมัน, ติดให้แน่น, บันทึกเสียง 5 s, หา $f_1$ และ $Q$ จากการดับของแอมพลิจูด</p>
+    </div>
+
+    <div class="card">
+      <h2>4) อุปกรณ์ (จำนวน/หน่วย)</h2>
+      <ul>
+        <li>ไม้บรรทัดอย่างน้อย 2–3 แบบ (วัสดุ/ความหนาต่างกัน) — <b>อย่างละ 1 ชิ้น</b></li>
+        <li>คลิปหนีบ/โต๊ะหนีบ + สเกลวัดระยะยื่น — <b>1 ชุด</b></li>
+        <li>เวอร์เนียร์คาลิปเปอร์ (ความละเอียด 0.01 mm) — <b>1 อัน</b></li>
+        <li>ตาชั่งดิจิทัล 0.01 g — <b>1 เครื่อง</b></li>
+        <li>ดินน้ำมันสำหรับทำมวลปลาย — <b>~10 g</b></li>
+        <li>สมาร์ตโฟน/คอมพิวเตอร์สำหรับอัดเสียง (48 kHz) + แอป FFT/สเปกโตรแกรม — <b>1 เครื่อง</b></li>
+        <li>ไมโครโฟน (ใช้ไมค์ในเครื่องได้) — <b>1 ตัว</b></li>
+      </ul>
+      <p class="note">ความปลอดภัย: หนีบให้แน่น, ระวังดีดแรงจนไม้หลุดกระเด็น</p>
+    </div>
+
+    <div class="card">
+      <h2>5) ตารางข้อมูล + วิธีหาความคลาดเคลื่อน</h2>
+      <h3>หลักการวัดร่วม</h3>
+      <ul>
+        <li><span class="pill">ความยาว</span> $L$: วัดจากจุดหนีบถึงปลาย → $\delta L=\pm0.1$ cm</li>
+        <li><span class="pill">ความหนา/กว้าง</span> $t,b$: เวอร์เนียร์ → $\delta t=\delta b=\pm0.02$ mm</li>
+        <li><span class="pill">ความถี่</span> $f$: จาก FFT ของสัญญาณ 5 s → $\delta f\approx1/T_{\rm obs}=0.2$ Hz</li>
+        <li><span class="pill">มวลปลาย</span> $m_{\rm tip}$: ชั่ง → $\delta m=\pm0.01$ g</li>
+        <li><span class="pill">คิวแฟกเตอร์</span> $Q$: ใช้ $\delta=\ln(x_k/x_{k+N})$, $Q=\pi N/\delta$; กำหนดความไม่แน่นอนจากการอ่านยอด \(\delta x/x\sim5\%\)</li>
+      </ul>
+
+      <h3>ทดลองที่ 1: $L \to f_1$ (วัสดุเดียว, ไม่มีมวลปลาย)</h3>
+      <p class="note">ตัวอย่างแถวแรก: บันทึก 5 s ได้ $f_1=280$ Hz → $\delta f\approx0.2$ Hz</p>
+      <table>
+        <thead>
+          <tr>
+            <th>ครั้ง</th><th>L (cm)</th><th>±δL</th><th>f<sub>1</sub> (Hz)</th><th>±δf</th><th>1/L² (cm⁻²)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>10.0</td><td>±0.1</td><td>440.0</td><td>±0.2</td><td>0.0100</td></tr>
+          <tr><td>2</td><td>12.0</td><td>±0.1</td><td>340.0</td><td>±0.2</td><td>0.00694</td></tr>
+          <tr><td>3</td><td>14.0</td><td>±0.1</td><td>280.0</td><td>±0.2</td><td>0.00510</td></tr>
+          <tr><td>4</td><td>16.0</td><td>±0.1</td><td>240.0</td><td>±0.2</td><td>0.00391</td></tr>
+        </tbody>
+      </table>
+      <p class="note">ตรวจเส้นตรง: พล็อต $f_1$ vs $1/L^2$ คาดความสัมพันธ์เชิงเส้นผ่านศูนย์ (สอดคล้องสูตร)</p>
+
+      <div class="hr"></div>
+
+      <h3>ทดลองที่ 2: ความหนา/วัสดุ $\to f_1$ (ตรึง $L=14$ cm)</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>ครั้ง</th><th>ชนิดไม้บรรทัด</th><th>t (mm)</th><th>±δt</th><th>b (mm)</th><th>±δb</th><th>f<sub>1</sub> (Hz)</th><th>±δf</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>พลาสติกบาง</td><td>1.20</td><td>±0.02</td><td>30.0</td><td>±0.02</td><td>230.0</td><td>±0.2</td></tr>
+          <tr><td>2</td><td>พลาสติกหนา</td><td>1.80</td><td>±0.02</td><td>30.0</td><td>±0.02</td><td>345.0</td><td>±0.2</td></tr>
+          <tr><td>3</td><td>อลูมิเนียมบาง</td><td>1.00</td><td>±0.02</td><td>25.0</td><td>±0.02</td><td>400.0</td><td>±0.2</td></tr>
+        </tbody>
+      </table>
+      <p class="note">ตีความ: $f\propto t\sqrt{E/\rho}$ — วัสดุโลหะ ($E/\rho$ สูง) จึงให้ $f$ สูงแม้ $t$ เล็ก</p>
+
+      <div class="hr"></div>
+
+      <h3>ทดลองที่ 3: $m_{\rm tip} \to (f_1, Q)$ (ตรึง $L=14$ cm)</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>ครั้ง</th><th>m<sub>tip</sub> (g)</th><th>±δm</th><th>f<sub>1</sub> (Hz)</th><th>±δf</th><th>Q</th><th>หมายเหตุการอ่านซอง</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>0.00</td><td>±0.01</td><td>280.0</td><td>±0.2</td><td>65</td><td>อ่านยอดห่าง 10 คาบ</td></tr>
+          <tr><td>2</td><td>2.00</td><td>±0.01</td><td>260.0</td><td>±0.2</td><td>58</td><td>เหมือนเดิม</td></tr>
+          <tr><td>3</td><td>4.00</td><td>±0.01</td><td>245.0</td><td>±0.2</td><td>52</td><td>เหมือนเดิม</td></tr>
+          <tr><td>4</td><td>6.00</td><td>±0.01</td><td>233.0</td><td>±0.2</td><td>48</td><td>เหมือนเดิม</td></tr>
+        </tbody>
+      </table>
+      <p class="note">เทียบสูตรปลายคาน: พล็อต $f$ กับ $\big(1+m_{\rm tip}/(\alpha m_{\rm beam})\big)^{-1/2}$ ควรเกือบเส้นตรง</p>
+    </div>
+
+    <div class="card">
+      <h2>6) กราฟการทดลอง (แนวทางพล็อต)</h2>
+      <ul>
+        <li><b>ทดลองที่ 1:</b> $f_1$ vs $1/L^2$ (ใส่ error bars ของ $f$ และ $L$)</li>
+        <li><b>ทดลองที่ 2:</b> $f_1$ vs $t$ และเปรียบเทียบกลุ่มวัสดุด้วยสัญลักษณ์ต่างสี; หรือ $f_1$ vs $t\sqrt{E/\rho}$ ถ้าทราบ $E,\rho$ คร่าว ๆ</li>
+        <li><b>ทดลองที่ 3:</b> $f_1$ vs $m_{\rm tip}$ และ $Q$ vs $m_{\rm tip}$ (แนวโน้ม $f\downarrow$, $Q\downarrow$)</li>
+      </ul>
+      <p class="note">Sheets/Excel: Scatter + Error bars; Trendline (Linear/Power) พร้อมสมการ/ $R^2$</p>
+    </div>
+
+    <div class="card">
+      <h2>7) สรุปผล (ตามการทดลอง)</h2>
+      <ul>
+        <li><b>ทดลองที่ 1:</b> $f_1\propto 1/L^2$ สอดคล้องทฤษฎีคานยื่น</li>
+        <li><b>ทดลองที่ 2:</b> เพิ่มความหนา $t$ และวัสดุที่มีสัดส่วน $E/\rho$ สูง → $f_1$ สูงขึ้นตามสเกลลิ่ง</li>
+        <li><b>ทดลองที่ 3:</b> เพิ่มมวลปลายทำให้ $f_1$ ลดลงตามสูตรมวลประสิทธิผล และ $Q$ ลดลงเพราะการสูญเสียพลังงานเพิ่ม</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>8) อภิปรายผล & การพัฒนา</h2>
+      <ul>
+        <li><b>เหตุผลที่ไม่เป๊ะ:</b> หนีบไม่แข็ง (สปริงที่จุดยึด), ความหนาไม่สม่ำเสมอ, โหมดสูงแทรก, การไหลของอากาศ/แรงเสียดทานภายใน</li>
+        <li><b>ปรับปรุง:</b> ใช้ฐานหนีบโลหะ, วัด $E$ ของไม้บรรทัดโดยการโหลดโค้งงอคงที่, อัดเสียงในห้องเงียบ</li>
+        <li><b>ขั้นสูง:</b> วัดหลายโหมดและฟิต $f_n\sim\beta_n^2$ เพื่อดึง $\sqrt{EI/(\rho A)}$; ใช้ไมค์ระยะใกล้ + สเปกโตรแกรมเพื่อดูฮาร์มอนิก</li>
+      </ul>
+      <div class="foot">เช็กลิสต์: ระบุตัวแปรต้น/ตาม/ควบคุม, หน่วยครบ, ใส่วิธีคำนวณ $\delta$ ก่อนตาราง, ใช้ error bars + trendline อย่างเหมาะสม</div>
+    </div>
+
+  </div>
+</body>
+</html>
