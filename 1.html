@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Self-Starting Siphon — HS Lab Pack</title>
+  <style>
+    :root{--bg:#0b0f17;--card:#111827;--ink:#e5e7eb;--muted:#9ca3af;--accent:#60a5fa;--good:#34d399;--warn:#fbbf24;--grid:#1f2937}
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,"Noto Sans Thai",sans-serif;line-height:1.6}
+    .wrap{max-width:1100px;margin:32px auto;padding:0 20px}
+    h1,h2,h3{line-height:1.25}
+    h1{font-size:clamp(28px,5vw,40px);margin:0 0 8px;font-weight:800}
+    h2{font-size:clamp(20px,4vw,30px);margin:32px 0 8px;font-weight:700;border-left:6px solid var(--accent);padding-left:12px}
+    h3{font-size:clamp(16px,3vw,22px);margin:20px 0 8px;font-weight:700;color:var(--good)}
+    p{margin:10px 0}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0));border:1px solid #1f2937;border-radius:16px;padding:18px 18px 8px;margin:18px 0}
+    .note{color:var(--muted);font-size:0.95rem}
+    .kbd{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:#0f172a;color:#bae6fd;border:1px solid #1e293b;padding:2px 6px;border-radius:6px;font-size:0.88rem}
+    table{width:100%;border-collapse:collapse;margin:10px 0 18px;background:rgba(255,255,255,0.02);border-radius:12px;overflow:hidden;overflow-x:auto;display:block}
+    thead,tbody,tr{display:table;width:100%;table-layout:fixed}
+    th,td{border-bottom:1px solid #1f2937;padding:8px 6px;text-align:right;font-size:clamp(12px,2vw,14px)}
+    th:first-child,td:first-child{text-align:center}
+    th{background:#0f172a;color:#cbd5e1;font-weight:700}
+    tr:last-child td{border-bottom:0}
+    .badge{display:inline-block;background:#0f172a;border:1px solid #1f2937;border-radius:999px;padding:3px 10px;margin-right:8px;color:#93c5fd;font-size:clamp(12px,2vw,14px)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+    .eq{padding:6px 10px;border-left:3px solid var(--warn);background:rgba(255,255,255,0.03);border-radius:8px;overflow-x:auto}
+    .hr{height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.2),transparent);margin:18px 0}
+    a{color:#93c5fd}
+    .foot{font-size:0.9rem;color:#9ca3af;margin-top:30px}
+    .back-btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;background:linear-gradient(135deg,var(--accent),var(--good));color:#fff;text-decoration:none;border-radius:12px;font-weight:600;margin-bottom:20px;transition:all 0.3s ease;box-shadow:0 4px 12px rgba(96,165,250,0.3)}
+    .back-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(96,165,250,0.4)}
+    .back-btn::before{content:'←';font-size:20px}
+    @media (max-width:768px){
+      .wrap{padding:0 16px;margin:20px auto}
+      .card{padding:14px 14px 6px;margin:14px 0}
+      .grid{grid-template-columns:1fr;gap:10px}
+      h2{margin:24px 0 6px}
+      table{font-size:11px}
+      th,td{padding:6px 4px}
+      ul{padding-left:20px}
+      li{margin:6px 0}
+    }
+    @media (max-width:480px){
+      h1{font-size:24px}
+      h2{font-size:18px}
+      h3{font-size:16px}
+      .back-btn{padding:10px 20px;font-size:14px}
+    }
+  </style>
+  <!-- MathJax -->
+  <script>
+    window.MathJax = { tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] }, svg: { fontCache: 'global' } };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+  <div class="wrap">
+    <a href="index.html" class="back-btn">กลับหน้าหลัก</a>
+    <h1>ไซฟอนแบบเริ่มทำงานเอง (Self‑Starting Siphon)</h1>
+    <p class="note">เวอร์ชันอ่านง่ายสำหรับนักเรียน ม.ปลาย — ครบ 8 หัวข้อ พร้อมตาราง \& วิธีคำนวณความคลาดเคลื่อน</p>
+
+    <div class="card">
+      <h2>1) หัวข้อการทดลอง</h2>
+      <p><b>คำถามใหญ่:</b> อะไรบ้างที่ส่งผลต่อ “การเริ่มไหล” และ “อัตราการไหล” ของไซฟอนที่สามารถเริ่มเองได้?</p>
+      <div class="grid">
+        <div><span class="badge">ตัวแปร A</span>ความต่างระดับ (Head, $H$)</div>
+        <div><span class="badge">ตัวแปร B</span>เส้นผ่านศูนย์กลางท่อ ($D$)</div>
+        <div><span class="badge">ตัวแปร C</span>ความลึกที่จุ่มปลายดูด ($x$)</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>2) สมการที่ใช้</h2>
+      <div class="eq">ความต่อเนื่อง: $$Q = A v$$</div>
+      <div class="eq">แบร์นูลลี (ฉบับใช้งานง่าย): $$ v \approx \sqrt{2g\,\big(z_1 - z_2 - h'_L\big)} $$ โดย $z_1-z_2 \approx H$</div>
+      <div class="eq">เฮดสูญเสีย (Darcy–Weisbach แบบย่อ): $$ h_L = f\,\frac{L}{D}\,\frac{v^2}{2g} $$</div>
+      <p><b>แนวโน้มแบบจำ:</b> ถ้าสูญเสียไม่มาก $\Rightarrow\ Q\,\sim\,\sqrt{H}$ และเมื่อท่อไม่ฝืดมาก $\Rightarrow\ Q\,\propto\,D^2$</p>
+      <h3>การเผยแพร่ความไม่แน่นอน (Uncertainty Propagation)</h3>
+      <div class="eq">กรณีคูณ/หาร: $$ \frac{\delta y}{y} = \sqrt{\left(\frac{\delta a}{a}\right)^2+\left(\frac{\delta b}{b}\right)^2+\cdots} $$</div>
+      <div class="eq">ยกกำลัง: $y=a^n \Rightarrow \ \dfrac{\delta y}{y} = |n|\,\dfrac{\delta a}{a}$</div>
+    </div>
+
+    <div class="card">
+      <h2>3) การออกแบบการทดลอง (3 แบบ)</h2>
+      <h3>ทดลองที่ 1 — ผลของ $H$ ต่อ $Q$</h3>
+      <ul>
+        <li><b>ตัวแปรต้น:</b> $H$ (cm)</li>
+        <li><b>ตัวแปรตาม:</b> $Q=V/t$ (mL/s)</li>
+        <li><b>ควบคุม:</b> ท่อชนิด/ขนาดเดียวกัน, อุณหภูมิน้ำ, ช่วงเวลาวัด 10 s</li>
+      </ul>
+      <p><span class="kbd">ขั้นตอน</span> ตั้งไซฟอนให้ปลายออกต่ำกว่าผิวน้ำ ปรับ $H=5,10,15,20,25$ cm; จับเวลา 10 s; วัด $V$ แล้วคำนวณ $Q$</p>
+      <div class="hr"></div>
+      <h3>ทดลองที่ 2 — ผลของ $D$ ต่อ $Q$ (ตรึง $H$)</h3>
+      <ul>
+        <li><b>ตัวแปรต้น:</b> $D$ (mm)</li>
+        <li><b>ตัวแปรตาม:</b> $Q$ (mL/s)</li>
+        <li><b>ควบคุม:</b> $H$ คงที่, ความยาว/รูปโค้งท่อใกล้กัน</li>
+      </ul>
+      <p><span class="kbd">ขั้นตอน</span> ใช้ท่อ $D=6,8,10$ mm; ตั้ง $H=15$ cm; วัด $V$ ใน 10 s → หา $Q$</p>
+      <div class="hr"></div>
+      <h3>ทดลองที่ 3 — ผลของ $x$ ต่อ $t_{\text{start}}$</h3>
+      <ul>
+        <li><b>ตัวแปรต้น:</b> $x$ (cm)</li>
+        <li><b>ตัวแปรตาม:</b> $t_{\text{start}}$ (s)</li>
+        <li><b>ควบคุม:</b> $H$ คงที่, ท่อเดิม/รูปทรงเดิม</li>
+      </ul>
+      <p><span class="kbd">ขั้นตอน</span> จุ่มปลายดูดลึก $x=2,4,6,8$ cm; จับเวลาตั้งแต่วางท่อจนไหลต่อเนื่อง → บันทึก $t_{\text{start}}$</p>
+    </div>
+
+    <div class="card">
+      <h2>4) อุปกรณ์ (จำนวน/หน่วย)</h2>
+      <ul>
+        <li>ภาชนะใส่น้ำ ~ <b>5 L</b> — <b>1 ใบ</b></li>
+        <li>ภาชนะรองรับ ~ <b>1 L</b> — <b>1 ใบ</b></li>
+        <li>ท่อไซฟอนใส (U) <b>D=6 mm, L=80 cm</b> — <b>1 ชิ้น</b></li>
+        <li>ท่อไซฟอนใส <b>D=8 mm, L=80 cm</b> — <b>1 ชิ้น</b></li>
+        <li>ท่อไซฟอนใส <b>D=10 mm, L=80 cm</b> — <b>1 ชิ้น</b></li>
+        <li>ขาตั้ง+แคลมป์ — <b>1 ชุด</b></li>
+        <li>ไม้บรรทัด/สายวัด <b>30 cm</b> — <b>1 อัน</b></li>
+        <li>นาฬิกาจับเวลา <b>0.01 s</b> — <b>1 เรือน</b></li>
+        <li>กระบอกตวง <b>500 mL</b> (สเกล 5 mL) — <b>1 กระบอก</b></li>
+        <li>ปากกามาร์กเกอร์ <b>1</b>, เทปยึด <b>2–3</b>, ผ้าเช็ด <b>1</b></li>
+      </ul>
+      <p class="note">ความปลอดภัย: ระวังพื้นลื่นจากน้ำ, วางภาชนะบนโต๊ะเรียบมั่นคง</p>
+    </div>
+
+    <div class="card">
+      <h2>5) ตารางข้อมูล + วิธีหาความคลาดเคลื่อน</h2>
+
+      <h3>ทดลองที่ 1: $H \to Q$</h3>
+      <p><b>วิธีคำนวณความคลาดเคลื่อน</b>: ไม้บรรทัด 1 mm $\Rightarrow \delta H=\pm0.1$ cm; กระบอกตวง $\Rightarrow \delta V=\pm5$ mL; ปฏิกิริยามนุษย์ $\Rightarrow \delta t=\pm0.2$ s; $$Q=\frac{V}{t},\qquad \delta Q = Q\sqrt{\left(\tfrac{\delta V}{V}\right)^2+\left(\tfrac{\delta t}{t}\right)^2}$$ ตัวอย่างแถวแรก: $V=180\Rightarrow Q=18.0$ mL/s, $\delta Q\approx0.62$ mL/s</p>
+      <table>
+        <thead>
+          <tr>
+            <th>ครั้ง</th><th>H (cm)</th><th>±δH (cm)</th><th>V (mL)</th><th>t (s)</th><th>Q (mL/s)</th><th>±δQ (mL/s)</th><th>%δQ</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>5</td><td>±0.1</td><td>180</td><td>10.0</td><td>18.0</td><td>±0.62</td><td>3.4%</td></tr>
+          <tr><td>2</td><td>10</td><td>±0.1</td><td>260</td><td>10.0</td><td>26.0</td><td>±0.72</td><td>2.8%</td></tr>
+          <tr><td>3</td><td>15</td><td>±0.1</td><td>320</td><td>10.0</td><td>32.0</td><td>±0.81</td><td>2.5%</td></tr>
+          <tr><td>4</td><td>20</td><td>±0.1</td><td>370</td><td>10.0</td><td>37.0</td><td>±0.89</td><td>2.4%</td></tr>
+          <tr><td>5</td><td>25</td><td>±0.1</td><td>410</td><td>10.0</td><td>41.0</td><td>±0.96</td><td>2.3%</td></tr>
+        </tbody>
+      </table>
+
+      <div class="hr"></div>
+
+      <h3>ทดลองที่ 2: $D \to Q$ (ตรึง $H=15.0$ cm)</h3>
+      <p><b>วิธีคำนวณความคลาดเคลื่อน</b>: คาลิปเปอร์ 0.1 mm $\Rightarrow \delta D=\pm0.1$ mm; ใช้สูตรเดียวกับด้านบนหา $\delta Q$. ถ้าพล็อตกับ $D^2$: $\delta(D^2)\approx 2D\,\delta D$</p>
+      <table>
+        <thead>
+          <tr>
+            <th>ครั้ง</th><th>D (mm)</th><th>±δD (mm)</th><th>H (cm)</th><th>±δH (cm)</th><th>V (mL)</th><th>t (s)</th><th>Q (mL/s)</th><th>±δQ (mL/s)</th><th>%δQ</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>6</td><td>±0.1</td><td>15.0</td><td>±0.1</td><td>290</td><td>10.0</td><td>29.0</td><td>±0.77</td><td>2.7%</td></tr>
+          <tr><td>2</td><td>8</td><td>±0.1</td><td>15.0</td><td>±0.1</td><td>360</td><td>10.0</td><td>36.0</td><td>±0.88</td><td>2.4%</td></tr>
+          <tr><td>3</td><td>10</td><td>±0.1</td><td>15.0</td><td>±0.1</td><td>420</td><td>10.0</td><td>42.0</td><td>±0.98</td><td>2.3%</td></tr>
+        </tbody>
+      </table>
+
+      <div class="hr"></div>
+
+      <h3>ทดลองที่ 3: $x \to t_{\text{start}}$</h3>
+      <p><b>วิธีคำนวณความคลาดเคลื่อน</b>: ไม้บรรทัด 1 mm $\Rightarrow \delta x=\pm0.1$ cm; ปฏิกิริยามนุษย์ $\Rightarrow \delta t_{\text{start}}=\pm0.2$ s</p>
+      <table>
+        <thead>
+          <tr>
+            <th>ครั้ง</th><th>x (cm)</th><th>±δx (cm)</th><th>t<sub>start</sub> (s)</th><th>±δt<sub>start</sub> (s)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>2</td><td>±0.1</td><td>6.5</td><td>±0.2</td></tr>
+          <tr><td>2</td><td>4</td><td>±0.1</td><td>4.2</td><td>±0.2</td></tr>
+          <tr><td>3</td><td>6</td><td>±0.1</td><td>3.1</td><td>±0.2</td></tr>
+          <tr><td>4</td><td>8</td><td>±0.1</td><td>2.6</td><td>±0.2</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>6) กราฟการทดลอง (แนะนำการพล็อต)</h2>
+      <ul>
+        <li><b>ทดลองที่ 1:</b> พล็อต $Q\pm\delta Q$ vs $H\pm\delta H$ หรือพล็อต $Q^2$ vs $H$ พร้อมเส้นตรง (Linear trendline). ใช้ $\delta(Q^2)=2Q\,\delta Q$</li>
+        <li><b>ทดลองที่ 2:</b> พล็อต $Q$ vs $D$ หรือ $Q$ vs $D^2$ (ตรงขึ้น) พร้อม error bars ของ $Q$ และ $D$/$D^2$</li>
+        <li><b>ทดลองที่ 3:</b> พล็อต $t_{\text{start}}\pm\delta t_{\text{start}}$ vs $x\pm\delta x$ รูปทรงลดลงแบบโค้ง (ลองฟิตกำลังหรือเอกซ์โพเนนเชียล)</li>
+      </ul>
+      <p class="note">Google Sheets/Excel: Insert → Chart (Scatter) → Series → Error bars → ใส่ค่า $\delta$; เปิด Trendline และ Show Equation</p>
+    </div>
+
+    <div class="card">
+      <h2>7) สรุปผล (ตามการทดลอง)</h2>
+      <ul>
+        <li><b>ทดลองที่ 1 (H→Q):</b> $H$ มากขึ้นทำให้ $Q$ เพิ่มขึ้น ตรงกับ $Q\sim\sqrt{H}$ เมื่อสูญเสียไม่มาก</li>
+        <li><b>ทดลองที่ 2 (D→Q):</b> $D$ มากขึ้น $\Rightarrow$ พื้นที่หน้าตัดมากขึ้น $\Rightarrow$ $Q$ เพิ่มขึ้น; พล็อต $Q$ vs $D^2$ ให้แนวโน้มใกล้เส้นตรง</li>
+        <li><b>ทดลองที่ 3 (x→t<sub>start</sub>):</b> จุ่มลึกขึ้น $\Rightarrow$ เติมน้ำแทนอากาศเร็ว $\Rightarrow$ เริ่มไหลเร็วขึ้น (เวลารอลดลง)</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>8) อภิปรายผล \& การพัฒนา</h2>
+      <ul>
+        <li><b>ไม่เป๊ะตามสูตร</b> เพราะมีเฮดสูญเสีย $h_L$, ระดับ $H$ ลดลงเล็กน้อยระหว่างวัด, ฟองอากาศที่ยอดโค้ง, และ $\delta t$ จากการกดนาฬิกา</li>
+        <li><b>พัฒนางาน</b>: ใช้เครื่องชั่งแทนกระบอกตวง, ถ่ายวิดีโอ 60–120 fps ลด $\delta t$, ทำซ้ำ $\ge 3$ ครั้งแล้วรายงานค่าเฉลี่ย/SEM, ตั้งท่อเอียงระบายฟอง</li>
+        <li><b>ขั้นสูง</b>: วัด $L$, รัศมีโค้ง, ประมาณ $f(\mathrm{Re})$ เพื่อเปรียบเทียบเชิงปริมาณกับทฤษฎี</li>
+      </ul>
+      <div class="foot">เช็กลิสต์: ระบุ “ต้น/ตาม/ควบคุม”, หน่วยครบ, ใส่วิธีคำนวณ $\delta$ ก่อนตาราง, ใช้ error bars และ trendline อย่างเหมาะสม</div>
+    </div>
+
+  </div>
+</body>
+</html>

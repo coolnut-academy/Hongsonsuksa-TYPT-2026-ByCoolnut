@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hongsonsuksa TYPT 2026</title>
+  <style>
+    :root{
+      --bg:#0b0f17;
+      --card:#111827;
+      --ink:#e5e7eb;
+      --muted:#9ca3af;
+      --accent:#60a5fa;
+      --good:#34d399;
+      --warn:#fbbf24;
+      --grid:#1f2937;
+      --glow:#3b82f6;
+    }
+    
+    *{margin:0;padding:0;box-sizing:border-box}
+    
+    html,body{
+      height:100%;
+      background:var(--bg);
+      color:var(--ink);
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,"Noto Sans Thai",sans-serif;
+      line-height:1.6;
+      overflow-x:hidden;
+    }
+    
+    /* Animated background */
+    body::before{
+      content:'';
+      position:fixed;
+      top:0;left:0;right:0;bottom:0;
+      background:
+        radial-gradient(circle at 20% 50%, rgba(96,165,250,0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(52,211,153,0.15) 0%, transparent 50%),
+        radial-gradient(circle at 40% 20%, rgba(251,191,36,0.1) 0%, transparent 50%);
+      animation:bgShift 20s ease infinite;
+      pointer-events:none;
+      z-index:0;
+    }
+    
+    @keyframes bgShift{
+      0%,100%{opacity:0.3;transform:scale(1)}
+      50%{opacity:0.6;transform:scale(1.1)}
+    }
+    
+    .container{
+      position:relative;
+      z-index:1;
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      padding:40px 20px;
+    }
+    
+    /* Main title with gradient and glow effect */
+    .main-title{
+      font-size:clamp(32px,6vw,72px);
+      font-weight:900;
+      text-align:center;
+      margin-bottom:20px;
+      background:linear-gradient(135deg, #60a5fa 0%, #34d399 50%, #fbbf24 100%);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      background-clip:text;
+      background-size:200% 200%;
+      animation:gradientFlow 8s ease infinite;
+      text-shadow:0 0 40px rgba(96,165,250,0.5);
+      letter-spacing:-0.02em;
+      line-height:1.1;
+    }
+    
+    @keyframes gradientFlow{
+      0%,100%{background-position:0% 50%}
+      50%{background-position:100% 50%}
+    }
+    
+    .subtitle{
+      font-size:clamp(16px,2.5vw,24px);
+      color:var(--muted);
+      text-align:center;
+      margin-bottom:60px;
+      font-weight:300;
+      letter-spacing:0.05em;
+    }
+    
+    /* Cards container */
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(320px,500px));
+      gap:30px;
+      max-width:1200px;
+      width:100%;
+    }
+    
+    /* Card styling */
+    .card{
+      position:relative;
+      background:linear-gradient(145deg, rgba(17,24,39,0.8), rgba(17,24,39,0.4));
+      border:1px solid rgba(255,255,255,0.1);
+      border-radius:24px;
+      padding:40px 32px;
+      text-decoration:none;
+      color:var(--ink);
+      transition:all 0.4s cubic-bezier(0.4,0,0.2,1);
+      overflow:hidden;
+      backdrop-filter:blur(10px);
+    }
+    
+    .card::before{
+      content:'';
+      position:absolute;
+      top:0;left:0;right:0;bottom:0;
+      background:linear-gradient(135deg, rgba(96,165,250,0.1), rgba(52,211,153,0.1));
+      opacity:0;
+      transition:opacity 0.4s ease;
+      z-index:0;
+    }
+    
+    .card:hover::before{
+      opacity:1;
+    }
+    
+    .card::after{
+      content:'';
+      position:absolute;
+      top:-50%;left:-50%;
+      width:200%;height:200%;
+      background:conic-gradient(from 0deg at 50% 50%, transparent, rgba(96,165,250,0.3), transparent 30%);
+      opacity:0;
+      transition:opacity 0.6s ease;
+      animation:rotate 4s linear infinite;
+      z-index:-1;
+    }
+    
+    .card:hover::after{
+      opacity:1;
+    }
+    
+    @keyframes rotate{
+      100%{transform:rotate(360deg)}
+    }
+    
+    .card:hover{
+      transform:translateY(-8px) scale(1.02);
+      border-color:rgba(96,165,250,0.4);
+      box-shadow:
+        0 20px 60px rgba(0,0,0,0.4),
+        0 0 40px rgba(96,165,250,0.2),
+        inset 0 1px 0 rgba(255,255,255,0.1);
+    }
+    
+    .card-content{
+      position:relative;
+      z-index:1;
+    }
+    
+    .card-number{
+      display:inline-block;
+      font-size:clamp(48px,8vw,72px);
+      font-weight:900;
+      background:linear-gradient(135deg, var(--accent), var(--good));
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      background-clip:text;
+      margin-bottom:16px;
+      line-height:1;
+    }
+    
+    .card:nth-child(2) .card-number{
+      background:linear-gradient(135deg, var(--good), var(--warn));
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      background-clip:text;
+    }
+    
+    .card-title-en{
+      font-size:clamp(20px,3vw,28px);
+      font-weight:700;
+      margin-bottom:8px;
+      color:#e5e7eb;
+      line-height:1.3;
+    }
+    
+    .card-title-th{
+      font-size:clamp(14px,2vw,18px);
+      color:var(--muted);
+      font-weight:400;
+      margin-bottom:20px;
+      line-height:1.4;
+    }
+    
+    .card-arrow{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      font-size:16px;
+      color:var(--accent);
+      font-weight:600;
+      margin-top:12px;
+      transition:gap 0.3s ease;
+    }
+    
+    .card:hover .card-arrow{
+      gap:16px;
+    }
+    
+    .card-arrow::after{
+      content:'→';
+      font-size:24px;
+      transition:transform 0.3s ease;
+    }
+    
+    .card:hover .card-arrow::after{
+      transform:translateX(4px);
+    }
+    
+    /* Footer */
+    .footer{
+      margin-top:80px;
+      text-align:center;
+      color:var(--muted);
+      font-size:14px;
+      opacity:0.7;
+    }
+    
+    /* Responsive adjustments */
+    @media (max-width:1024px){
+      .container{
+        padding:32px 16px;
+      }
+      
+      .cards{
+        gap:24px;
+      }
+    }
+    
+    @media (max-width:768px){
+      .cards{
+        grid-template-columns:1fr;
+        max-width:500px;
+        gap:20px;
+      }
+      
+      .main-title{
+        margin-bottom:16px;
+        font-size:clamp(28px,8vw,48px);
+      }
+      
+      .subtitle{
+        margin-bottom:40px;
+        font-size:clamp(14px,3.5vw,20px);
+      }
+      
+      .card{
+        padding:32px 24px;
+      }
+      
+      .card-number{
+        font-size:clamp(40px,12vw,60px);
+      }
+      
+      .card-title-en{
+        font-size:clamp(18px,4vw,24px);
+      }
+      
+      .card-title-th{
+        font-size:clamp(13px,3vw,16px);
+      }
+    }
+    
+    @media (max-width:480px){
+      .container{
+        padding:24px 12px;
+      }
+      
+      .main-title{
+        font-size:clamp(24px,9vw,36px);
+        margin-bottom:12px;
+      }
+      
+      .subtitle{
+        font-size:clamp(12px,4vw,16px);
+        margin-bottom:32px;
+      }
+      
+      .cards{
+        gap:16px;
+      }
+      
+      .card{
+        padding:24px 20px;
+        border-radius:16px;
+      }
+      
+      .card-number{
+        font-size:clamp(36px,14vw,48px);
+        margin-bottom:12px;
+      }
+      
+      .card-title-en{
+        font-size:clamp(16px,5vw,20px);
+      }
+      
+      .card-title-th{
+        font-size:clamp(12px,3.5vw,14px);
+        margin-bottom:16px;
+      }
+      
+      .card-arrow{
+        font-size:14px;
+        margin-top:8px;
+      }
+      
+      .card-arrow::after{
+        font-size:20px;
+      }
+      
+      .footer{
+        margin-top:60px;
+        font-size:12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1 class="main-title">Hongsonsuksa TYPT 2026</h1>
+    <p class="subtitle">Thailand Young Physicists' Tournament</p>
+    
+    <div class="cards">
+      <!-- Card 1 -->
+      <a href="1.html" class="card">
+        <div class="card-content">
+          <div class="card-number">01</div>
+          <h2 class="card-title-en">Invent Yourself</h2>
+          <p class="card-title-th">รังสรรค์ตนเอง : กาลักน้ำทำงานเอง</p>
+          <div class="card-arrow">อ่านรายละเอียด</div>
+        </div>
+      </a>
+      
+      <!-- Card 2 -->
+      <a href="2.html" class="card">
+        <div class="card-content">
+          <div class="card-number">02</div>
+          <h2 class="card-title-en">Electrical Damping</h2>
+          <p class="card-title-th">การหน่วงทางไฟฟ้า</p>
+          <div class="card-arrow">อ่านรายละเอียด</div>
+        </div>
+      </a>
+    </div>
+    
+    <div class="footer">
+      <p>By Coolnut ครูพี่หมีสุดหล่อเท่ห์</p>
+    </div>
+  </div>
+</body>
+</html>
+

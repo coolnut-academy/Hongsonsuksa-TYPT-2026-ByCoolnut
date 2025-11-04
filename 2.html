@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Electrical Damping — HS Lab Pack</title>
+  <style>
+    :root{--bg:#0b0f17;--card:#111827;--ink:#e5e7eb;--muted:#9ca3af;--accent:#60a5fa;--good:#34d399;--warn:#fbbf24;--grid:#1f2937}
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,"Noto Sans Thai",sans-serif;line-height:1.6}
+    .wrap{max-width:1100px;margin:32px auto;padding:0 20px}
+    h1,h2,h3{line-height:1.25}
+    h1{font-size:clamp(28px,5vw,40px);margin:0 0 8px;font-weight:800}
+    h2{font-size:clamp(20px,4vw,30px);margin:32px 0 8px;font-weight:700;border-left:6px solid var(--accent);padding-left:12px}
+    h3{font-size:clamp(16px,3vw,22px);margin:20px 0 8px;font-weight:700;color:var(--good)}
+    p{margin:10px 0}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0));border:1px solid #1f2937;border-radius:16px;padding:18px 18px 8px;margin:18px 0}
+    .note{color:var(--muted);font-size:0.95rem}
+    .kbd{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:#0f172a;color:#bae6fd;border:1px solid #1e293b;padding:2px 6px;border-radius:6px;font-size:0.88rem}
+    table{width:100%;border-collapse:collapse;margin:10px 0 18px;background:rgba(255,255,255,0.02);border-radius:12px;overflow:hidden;overflow-x:auto;display:block}
+    thead,tbody,tr{display:table;width:100%;table-layout:fixed}
+    th,td{border-bottom:1px solid #1f2937;padding:8px 6px;text-align:right;font-size:clamp(12px,2vw,14px)}
+    th:first-child,td:first-child{text-align:center}
+    th{background:#0f172a;color:#cbd5e1;font-weight:700}
+    tr:last-child td{border-bottom:0}
+    .badge{display:inline-block;background:#0f172a;border:1px solid #1f2937;border-radius:999px;padding:3px 10px;margin-right:8px;color:#93c5fd;font-size:clamp(12px,2vw,14px)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+    .eq{padding:6px 10px;border-left:3px solid var(--warn);background:rgba(255,255,255,0.03);border-radius:8px;overflow-x:auto}
+    .hr{height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.2),transparent);margin:18px 0}
+    a{color:#93c5fd}
+    .foot{font-size:0.9rem;color:#9ca3af;margin-top:30px}
+    .pill{display:inline-block;padding:2px 10px;border-radius:999px;border:1px solid #1f2937;background:#0f172a;color:#a7f3d0;font-size:clamp(12px,2vw,14px)}
+    .back-btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;background:linear-gradient(135deg,var(--accent),var(--good));color:#fff;text-decoration:none;border-radius:12px;font-weight:600;margin-bottom:20px;transition:all 0.3s ease;box-shadow:0 4px 12px rgba(96,165,250,0.3)}
+    .back-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(96,165,250,0.4)}
+    .back-btn::before{content:'←';font-size:20px}
+    @media (max-width:768px){
+      .wrap{padding:0 16px;margin:20px auto}
+      .card{padding:14px 14px 6px;margin:14px 0}
+      .grid{grid-template-columns:1fr;gap:10px}
+      h2{margin:24px 0 6px}
+      table{font-size:11px}
+      th,td{padding:6px 4px}
+      ul{padding-left:20px}
+      li{margin:6px 0}
+    }
+    @media (max-width:480px){
+      h1{font-size:24px}
+      h2{font-size:18px}
+      h3{font-size:16px}
+      .back-btn{padding:10px 20px;font-size:14px}
+    }
+  </style>
+  <!-- MathJax -->
+  <script>
+    window.MathJax = { tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] }, svg: { fontCache: 'global' } };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+  <div class="wrap">
+    <a href="index.html" class="back-btn">กลับหน้าหลัก</a>
+    <h1>Electrical Damping — ระบบสปริง–มวล–แม่เหล็กกับคอยล์และตัวต้านทาน</h1>
+    <p class="note">เวอร์ชันอ่านง่ายสำหรับนักเรียน ม.ปลาย — ครบ 8 หัวข้อ พร้อมตาราง & วิธีคำนวณความคลาดเคลื่อน</p>
+
+    <div class="card">
+      <h2>1) หัวข้อการทดลอง</h2>
+      <p><b>คำถามใหญ่:</b> เมื่อแขวน <b>แม่เหล็ก</b> ที่ปลายสปริงให้แกว่งผ่าน <b>คอยล์ที่ต่อกับตัวต้านทาน</b> ทำไมการแกว่งจึงค่อย ๆ ลดลง (damped) และอะไรบ้างที่ทำให้การลดลงนั้นมากขึ้นหรือน้อยลง?</p>
+      <div class="grid">
+        <div><span class="badge">ตัวแปร A</span>ความต้านทานรวมของวงจร $R_\text{tot}$</div>
+        <div><span class="badge">ตัวแปร B</span>จำนวนรอบลวดของคอยล์ $N$</div>
+        <div><span class="badge">ตัวแปร C</span>ตำแหน่งคอยล์สัมพันธ์กับตำแหน่งสมดุล (offset $y$)</div>
+      </div>
+      <p class="note">แนวคิดจากการเหนี่ยวนำแม่เหล็กไฟฟ้า: การเปลี่ยนฟลักซ์ทำให้เกิดแรงเคลื่อนไฟฟ้าเหนี่ยวนำ $\mathcal{E}=-N\,\dfrac{d\Phi}{dt}$. กระแสที่เกิดในคอยล์สร้างสนามต้านการเปลี่ยนแปลง (กฎเลนซ์) จึงเทียบได้กับ "แรงต้านการเคลื่อนที่" — เกิดการหน่วงทางไฟฟ้า (electrical damping).</p>
+    </div>
+
+    <div class="card">
+      <h2>2) สมการที่ใช้</h2>
+      <h3>เชิงกล + หน่วงไฟฟ้า</h3>
+      <div class="eq">สมการการเคลื่อนที่ (แบบตัวหน่วงเชิงเส้น): $$ m\,\ddot x + c_\text{eq}\,\dot x + kx = 0 $$ โดย $c_\text{eq} = c_0 + c_\text{elec}$ และ $c_\text{elec}$ มาจากการเหนี่ยวนำในคอยล์</div>
+      <div class="eq">คำตอบกรณีหน่วงไม่มาก (underdamped): $$ x(t)=A_0\,e^{-\gamma t}\cos(\omega_d t + \phi),\quad \gamma = \frac{c_\text{eq}}{2m},\ \ \omega_d=\sqrt{\omega_0^2-\gamma^2},\ \ \omega_0=\sqrt{\tfrac{k}{m}} $$</div>
+      <h3>การเชื่อมต่อเชิงแม่เหล็กไฟฟ้า (แบบง่ายสำหรับ ม.ปลาย)</h3>
+      <p class="eq">ใกล้ตำแหน่งสมดุลให้ $\Phi(x)\approx \Phi_0 + (d\Phi/dx)\,x \equiv K_\Phi\,x$. จะได้ $$\mathcal{E} = -N\,\frac{d\Phi}{dt} \approx -N K_\Phi\,\dot x$$ ถ้าคอยล์ต่อกับตัวต้านทานรวม $R_\text{tot}$ (สมมติผลของความเหนี่ยวนำลวดเล็ก) $$i = \frac{\mathcal{E}}{R_\text{tot}} \approx -\frac{N K_\Phi}{R_\text{tot}}\,\dot x$$ กระแสนี้สร้างแรงต้านสัดส่วนกับ $\dot x$: $$F_\text{elec} = -\alpha\, i \equiv -\Big(\alpha\,\frac{N K_\Phi}{R_\text{tot}}\Big)\,\dot x$$ จึงเทียบได้กับ $$c_\text{elec} \propto \frac{N^2 K_\Phi^2}{R_\text{tot}}$$</p>
+      <p class="note">สรุปแนวโน้ม: เพิ่ม $R_\text{tot}$ \Rightarrow หน่วงน้อยลง; เพิ่ม $N$ หรือจัดตำแหน่งให้ $|K_\Phi|$ มากขึ้น \Rightarrow หน่วงมากขึ้น</p>
+      <h3>ลอการิทึมดีเครเมนต์ (Logarithmic Decrement)</h3>
+      <div class="eq">นิยามสำหรับจุดยอดติดกัน: $$\delta = \ln\!\Big(\frac{A_n}{A_{n+1}}\Big) = \gamma\,T_d,\qquad T_d=\frac{2\pi}{\omega_d}$$</div>
+      <div class="eq">จึงได้ $$\gamma = \frac{\delta}{T_d},\qquad \zeta = \frac{\gamma}{\omega_0}$$</div>
+      <h3>การเผยแพร่ความไม่แน่นอน (ที่ใช้จริงในตาราง)</h3>
+      <div class="eq">สัดส่วนสัมพัทธ์ (คูณ/หาร): $$ \frac{\delta y}{y} = \sqrt{\sum_i \big(\tfrac{\delta a_i}{a_i}\big)^2 } $$</div>
+      <div class="eq">สำหรับ $\delta = \ln(A_1/A_2)$: $$ \delta\delta \;\approx\; \sqrt{\big(\tfrac{\delta A_1}{A_1}\big)^2 + \big(\tfrac{\delta A_2}{A_2}\big)^2 } $$</div>
+    </div>
+
+    <div class="card">
+      <h2>3) การออกแบบการทดลอง (3 แบบ)</h2>
+      <h3>ทดลองที่ 1 — ผลของความต้านทานรวม $R_\text{tot}$ ต่อการหน่วง ($\delta,\ \gamma$)</h3>
+      <ul>
+        <li><b>ต้น:</b> $R_\text{tot}$ (Ω) — ปรับด้วยตัวต้านทานปรับค่า</li>
+        <li><b>ตาม:</b> ลอการิทึมดีเครเมนต์ $\delta$ หรืออัตราหน่วง $\gamma$</li>
+        <li><b>ควบคุม:</b> $m,k,N$, ตำแหน่งคอยล์, แอมพลิจูดเริ่มต้น</li>
+      </ul>
+      <p><span class="kbd">ขั้นตอน</span> ตั้งคอยล์ที่ตำแหน่งศูนย์ (อยู่กึ่งกลางทางผ่านของแม่เหล็ก), เลือก $R_\text{tot}$ หลายค่า, ปล่อยให้แกว่ง, วัดจุดยอดติดกัน $A_n,A_{n+1}$ และคาบ $T_d$ → หา $\delta,\gamma$</p>
+      <div class="hr"></div>
+      <h3>ทดลองที่ 2 — ผลของจำนวนรอบคอยล์ $N$ (ตรึง $R_\text{tot}$ เท่ากัน)</h3>
+      <ul>
+        <li><b>ต้น:</b> $N$ (รอบ) — ใช้คอยล์มีแท็ปหรือเปลี่ยนสกรูแกนสำหรับจำนวนรอบที่ต่างกัน</li>
+        <li><b>ตาม:</b> $\delta$ หรือ $\gamma$</li>
+        <li><b>ควบคุม:</b> ปรับตัวต้านทานอนุกรมเพื่อให้ $R_\text{tot}$ คงที่ (เช่น 100 Ω), ตำแหน่งคอยล์, $m,k$ เท่าเดิม</li>
+      </ul>
+      <p><span class="kbd">ขั้นตอน</span> ตั้ง $R_\text{tot}=100\,\Omega$ สำหรับทุก $N$, วัด $A_n,A_{n+1},T_d$ → หา $\delta,\gamma$</p>
+      <div class="hr"></div>
+      <h3>ทดลองที่ 3 — ผลของตำแหน่งคอยล์ (offset $y$)</h3>
+      <ul>
+        <li><b>ต้น:</b> ระยะเลื่อนคอยล์ $y$ (cm) จากตำแหน่งที่แม่เหล็กผ่านกึ่งกลาง</li>
+        <li><b>ตาม:</b> $\delta$ หรือ $\gamma$</li>
+        <li><b>ควบคุม:</b> $R_\text{tot}$, $N$, $m,k$</li>
+      </ul>
+      <p><span class="kbd">ขั้นตอน</span> ขยับคอยล์ขึ้น/ลงให้ $y=-2,-1,0,1,2$ cm, วัด $A_n,A_{n+1},T_d$ → หา $\delta,\gamma$</p>
+    </div>
+
+    <div class="card">
+      <h2>4) อุปกรณ์ (จำนวน/หน่วย)</h2>
+      <ul>
+        <li>สแตนด์ + แคลมป์ — <b>1 ชุด</b></li>
+        <li>สปริงค่าคงที่ใกล้ <b>k≈5 N/m</b> — <b>1 เส้น</b></li>
+        <li>มวลพร้อมแม่เหล็กนีโอไดเมียมทรงกระบอก (เช่น Ø10×10 mm) — <b>1 ชุด</b></li>
+        <li>คอยล์ทองแดงมีแท็ปรอบ (เช่น <b>N=200, 400, 600</b>) — <b>1 ชุด</b></li>
+        <li>ตัวต้านทานปรับค่า/decade box (ช่วง <b>0–1 kΩ</b>) — <b>1 ตัว</b></li>
+        <li>มัลติมิเตอร์ (วัด R, V) — <b>1 เครื่อง</b></li>
+        <li>กล้องวิดีโอ 60–120 fps (สมาร์ตโฟนได้) — <b>1 เครื่อง</b></li>
+        <li>ไม้บรรทัด/สเกลฉากหลัง — <b>1 อัน</b></li>
+        <li>สายไฟ/เข็มหนีบ — <b>2–4 เส้น</b></li>
+      </ul>
+      <p class="note">ความปลอดภัย: ระวังแม่เหล็กดูดโลหะ, อย่าให้คอยล์ร้อนจากกระแสเกิน, ยึดสแตนด์ให้มั่นคง</p>
+    </div>
+
+    <div class="card">
+      <h2>5) ตารางข้อมูล + วิธีหาความคลาดเคลื่อน</h2>
+
+      <h3>วิธีวัดที่ใช้ร่วมกัน</h3>
+      <ul>
+        <li><span class="pill">แอมพลิจูด $A$</span>: อ่านจากวิดีโอเทียบสเกลฉากหลัง (ความละเอียดตำแหน่ง \(\delta A=\pm1\) mm)</li>
+        <li><span class="pill">คาบหน่วง $T_d$</span>: เฉลี่ยจากหลายคาบ (เช่น 5 คาบ) แล้วหารกลับเป็นคาบเดียว (ให้ \(\delta T_d\approx\pm0.01\) s จาก 60–120 fps)</li>
+        <li><span class="pill">สูตรที่ใช้</span>: $$\delta=\ln\!\Big(\tfrac{A_n}{A_{n+1}}\Big),\quad \gamma=\tfrac{\delta}{T_d}$$ และ $$\delta\delta\approx\sqrt{(\tfrac{\delta A_n}{A_n})^2+(\tfrac{\delta A_{n+1}}{A_{n+1}})^2},\quad \delta\gamma\approx\gamma\sqrt{(\tfrac{\delta\delta}{\delta})^2+(\tfrac{\delta T_d}{T_d})^2}$$</li>
+      </ul>
+
+      <h3>ทดลองที่ 1: $R_\text{tot} \to (\delta,\gamma)$</h3>
+      <p class="note">ตัวอย่างเลขสมเหตุสมผล: $m=0.10$ kg, $k=5$ N/m $\Rightarrow \omega_0\approx7.07$ rad/s (ประมาณ 1.12 Hz)</p>
+      <table>
+        <thead>
+          <tr>
+            <th>ครั้ง</th><th>R<sub>tot</sub> (Ω)</th><th>A<sub>n</sub> (cm)</th><th>A<sub>n+1</sub> (cm)</th><th>±δA (cm)</th><th>T<sub>d</sub> (s)</th><th>±δT<sub>d</sub> (s)</th><th>δ</th><th>±δδ</th><th>γ (s⁻¹)</th><th>±δγ (s⁻¹)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>50</td><td>2.50</td><td>2.10</td><td>±0.05</td><td>0.90</td><td>±0.01</td><td>0.174</td><td>0.030</td><td>0.193</td><td>0.035</td></tr>
+          <tr><td>2</td><td>100</td><td>2.50</td><td>2.20</td><td>±0.05</td><td>0.90</td><td>±0.01</td><td>0.130</td><td>0.029</td><td>0.144</td><td>0.033</td></tr>
+          <tr><td>3</td><td>200</td><td>2.50</td><td>2.30</td><td>±0.05</td><td>0.90</td><td>±0.01</td><td>0.084</td><td>0.028</td><td>0.093</td><td>0.032</td></tr>
+          <tr><td>4</td><td>400</td><td>2.50</td><td>2.38</td><td>±0.05</td><td>0.90</td><td>±0.01</td><td>0.048</td><td>0.028</td><td>0.053</td><td>0.032</td></tr>
+        </tbody>
+      </table>
+
+      <div class="hr"></div>
+
+      <h3>ทดลองที่ 2: $N \to (\delta,\gamma)$ (ตรึง $R_\text{tot}=100\,\Omega$)</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>ครั้ง</th><th>N (รอบ)</th><th>R<sub>tot</sub> (Ω)</th><th>A<sub>n</sub> (cm)</th><th>A<sub>n+1</sub> (cm)</th><th>±δA (cm)</th><th>T<sub>d</sub> (s)</th><th>±δT<sub>d</sub> (s)</th><th>δ</th><th>±δδ</th><th>γ (s⁻¹)</th><th>±δγ (s⁻¹)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>200</td><td>100</td><td>2.50</td><td>2.30</td><td>±0.05</td><td>0.90</td><td>±0.01</td><td>0.084</td><td>0.028</td><td>0.093</td><td>0.032</td></tr>
+          <tr><td>2</td><td>400</td><td>100</td><td>2.50</td><td>2.20</td><td>±0.05</td><td>0.90</td><td>±0.01</td><td>0.130</td><td>0.029</td><td>0.144</td><td>0.033</td></tr>
+          <tr><td>3</td><td>600</td><td>100</td><td>2.50</td><td>2.05</td><td>±0.05</td><td>0.90</td><td>±0.01</td><td>0.200</td><td>0.031</td><td>0.222</td><td>0.035</td></tr>
+        </tbody>
+      </table>
+
+      <div class="hr"></div>
+
+      <h3>ทดลองที่ 3: ตำแหน่งคอยล์ $y \to (\delta,\gamma)$ (ตรึง $R_\text{tot}=100\,\Omega$, $N=400$)</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>ครั้ง</th><th>y (cm)</th><th>±δy (cm)</th><th>A<sub>n</sub> (cm)</th><th>A<sub>n+1</sub> (cm)</th><th>±δA (cm)</th><th>T<sub>d</sub> (s)</th><th>±δT<sub>d</sub> (s)</th><th>δ</th><th>±δδ</th><th>γ (s⁻¹)</th><th>±δγ (s⁻¹)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>-2.0</td><td>±0.1</td><td>2.50</td><td>2.36</td><td>±0.05</td><td>0.90</td><td>±0.01</td><td>0.058</td><td>0.028</td><td>0.064</td><td>0.032</td></tr>
+          <tr><td>2</td><td>-1.0</td><td>±0.1</td><td>2.50</td><td>2.28</td><td>±0.05</td><td>0.90</td><td>±0.01</td><td>0.093</td><td>0.029</td><td>0.103</td><td>0.033</td></tr>
+          <tr><td>3</td><td>0.0</td><td>±0.1</td><td>2.50</td><td>2.20</td><td>±0.05</td><td>0.90</td><td>±0.01</td><td>0.130</td><td>0.029</td><td>0.144</td><td>0.033</td></tr>
+          <tr><td>4</td><td>+1.0</td><td>±0.1</td><td>2.50</td><td>2.28</td><td>±0.05</td><td>0.90</td><td>±0.01</td><td>0.093</td><td>0.029</td><td>0.103</td><td>0.033</td></tr>
+          <tr><td>5</td><td>+2.0</td><td>±0.1</td><td>2.50</td><td>2.36</td><td>±0.05</td><td>0.90</td><td>±0.01</td><td>0.058</td><td>0.028</td><td>0.064</td><td>0.032</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>6) กราฟการทดลอง (แนวทางพล็อต)</h2>
+      <ul>
+        <li><b>ทดลองที่ 1:</b> พล็อต $\delta$ หรือ $\gamma$ vs $1/R_\text{tot}$ (คาดแนวโน้ม <i>เกือบเส้นตรงเพิ่มขึ้น</i>) พร้อม error bars</li>
+        <li><b>ทดลองที่ 2:</b> พล็อต $\delta$ หรือ $\gamma$ vs $N^2$ ที่ $R_\text{tot}$ คงที่ (คาดแนวโน้ม <i>เส้นตรง</i>)</li>
+        <li><b>ทดลองที่ 3:</b> พล็อต $\delta$ หรือ $\gamma$ vs $y$ (คาดรูปทรง <i>พีกที่ $y=0$</i> แล้วลดลงสองข้าง)</li>
+      </ul>
+      <p class="note">Sheets/Excel: ใช้ Scatter + Error bars; เปิด Trendline (Linear/Polynomial ตามรูปแบบ) และแสดงสมการ</p>
+    </div>
+
+    <div class="card">
+      <h2>7) สรุปผล (ตามการทดลอง)</h2>
+      <ul>
+        <li><b>ทดลองที่ 1:</b> เมื่อ $R_\text{tot}$ ลดลง กระแสเหนี่ยวนำมากขึ้น $\Rightarrow$ หน่วงมากขึ้น ($\delta,\gamma$ เพิ่ม). เมื่อ $R_\text{tot}$ เพิ่ม หน่วงลดลง</li>
+        <li><b>ทดลองที่ 2:</b> เมื่อ $N$ มากขึ้น (โดยตรึง $R_\text{tot}$ เดิม) ค่าการหน่วงเพิ่มขึ้นสอดคล้องกับ $c_\text{elec} \propto N^2$</li>
+        <li><b>ทดลองที่ 3:</b> หน่วงมากสุดเมื่อคอยล์อยู่ที่ตำแหน่งซึ่งแม่เหล็กผ่าน “กึ่งกลางฟลักซ์เปลี่ยนเร็ว” (ใกล้ $y=0$), ถ้าเลื่อนไปไกลหน่วงจะลดลง</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>8) อภิปรายผล & การพัฒนา</h2>
+      <ul>
+        <li><b>เหตุผลที่กราฟไม่เป๊ะ:</b> ผลของความเหนี่ยวนำลวด $L$ และแรงต้านภายใน, การวัด $A$ จากวิดีโอ, อิทธิพลของแอมพลิจูดใหญ่ทำให้ $K_\Phi$ ไม่เป็นเชิงเส้น</li>
+        <li><b>ปรับปรุง:</b> ใช้ตัวต้านทานที่ค่อย ๆ ปรับละเอียด, ใช้กล้อง fps สูงขึ้น, หาค่าเฉลี่ยหลายยอด (เช่น \(\delta_k=\tfrac{1}{k}\ln(A_n/A_{n+k})\)) ลดผลรบกวน</li>
+        <li><b>ขั้นสูง:</b> รวมโมเดล RL: $\mathcal{E}=L\,\tfrac{di}{dt}+R_\text{tot}i$ เพื่อหา $c_\text{elec}(\omega)$ ที่ขึ้นกับความถี่</li>
+      </ul>
+      <div class="foot">เช็กลิสต์: ระบุ "ต้น/ตาม/ควบคุม" ชัด, หน่วยครบ, ใส่วิธีคำนวณ $\delta,\gamma$ และความไม่แน่นอนก่อนตาราง, ใช้ error bars + trendline อย่างเหมาะสม</div>
+    </div>
+
+  </div>
+</body>
+</html>
